@@ -121,22 +121,22 @@ table.rt{width:100%;border-collapse:collapse;font-size:15px}
   <section class="band ph">
     <div>
       <h1 id="pTitle">Pitch ZAP! Lab, 10 minit</h1>
-      <p id="pLead">Hafal rangka dahulu, kemudian isi setiap babak sehingga boleh disebut tanpa melihat.</p>
+      <p id="pLead">Hafal rangka dahulu, kemudian kuasai setiap babak sehingga lancar disebut tanpa melihat skrin.</p>
     </div>
     <div class="mast">
       <span class="n" id="pMast">0/0</span>
-      <span>babak dikuasai pada tahap Kosong</span>
+      <span>babak dikuasai sepenuhnya (tanpa teks)</span>
       <div class="meter"><i id="pMastBar"></i></div>
       <div class="acts"><a class="btn pri" href="#latih">Mula latihan</a><a class="btn" href="#pentas">Mod pentas</a></div>
     </div>
   </section>
   <section class="band tlw" aria-label="Garis masa pitching">
     <div id="tl"></div>
-    <p class="tl-note">Setiap petak ialah satu babak, lebarnya ikut masa sebenar. Warna oren makin pekat bila babak makin dikuasai. Garis kuning ialah kad masa Cikgu Debbie.</p>
+    <p class="tl-note">Setiap petak ialah satu babak mengikut skala masa sebenar. Warna oren semakin pekat apabila babak semakin dikuasai. Garis kuning menandakan kad amaran masa Cikgu Debbie.</p>
   </section>
   <section class="band pg">
     <div id="blWrap">
-      <div class="rowh"><h2>Rangka skrip</h2><label class="sw"><input type="checkbox" id="hideCue"> Uji rangka: sorok label</label></div>
+      <div class="rowh"><h2>Rangka skrip</h2><label class="sw"><input type="checkbox" id="hideCue"> Uji ingatan rangka (sorok tajuk)</label></div>
       <ol class="bl" id="beatList"></ol>
     </div>
     <aside class="side">
@@ -144,15 +144,15 @@ table.rt{width:100%;border-collapse:collapse;font-size:15px}
       <div class="panel">
         <h3>Pelan hafalan hingga Isnin</h3>
         <ol class="steps">
-          <li><b>Malam ini:</b> buka Latih dan lalui semua babak pada Teks penuh sambil sebut kuat. Tekan Lancar bila tidak tersangkut; tahap babak itu naik sendiri.</li>
-          <li>Ulang dengan pilihan <b>Lemah dahulu</b> sehingga setiap babak sampai tahap Kosong dan masih Lancar.</li>
-          <li><b>Isnin pagi:</b> tandakan Uji rangka di sebelah, sebut susunan babak tanpa melihat, kemudian raptai penuh di Pentas dengan jam.</li>
-          <li><b>Di pentas:</b> iPad pada Mod Pentas. Ketik kanan untuk babak seterusnya, kiri untuk undur, tengah bila tersangkut.</li>
+          <li><b>Malam ini:</b> buka <b>Latih</b> dan lalui semua babak pada <b>Teks penuh</b> sambil sebut dengan kuat. Tekan <b>Lancar</b> apabila tidak tersangkut; tahap babak akan naik sendiri.</li>
+          <li>Ulang dengan pilihan <b>Utamakan yang lemah</b> sehingga setiap babak mencapai tahap <b>Kosong</b> dan kekal <b>Lancar</b>.</li>
+          <li><b>Isnin pagi:</b> tandakan <b>Uji ingatan rangka</b> di sebelah, sebut susunan babak tanpa melihat, kemudian buat raptai penuh dalam <b>Mod Pentas</b> bersama jam.</li>
+          <li><b>Di pentas:</b> buka <b>Mod Pentas</b> pada iPad. Tekan butang <b>Seterusnya ›</b> atau leret skrin untuk maju, dan tekan <b>Tunjuk Ayat Penuh</b> jika tersangkut.</li>
         </ol>
       </div>
       <div class="panel calm">
         <button class="ring" id="calmA" aria-label="Mula latihan pernafasan 60 saat"><span>Mula</span></button>
-        <div><h3>Tenang 60 saat</h3><p class="mute">Tarik nafas 4 saat ketika bulatan membesar, hembus perlahan 6 saat ketika ia mengecil. Buat sekali sebelum naik pentas.</p></div>
+        <div><h3>Tenang 60 saat</h3><p class="mute">Tarik nafas 4 saat ketika bulatan membesar, hembus perlahan 6 saat ketika bulatan mengecil. Lakukan sekali sebelum naik ke pentas.</p></div>
       </div>
     </aside>
   </section>
@@ -161,7 +161,10 @@ table.rt{width:100%;border-collapse:collapse;font-size:15px}
 <style>
 .lt{max-width:1000px;margin:0 auto}
 .lbar{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-bottom:14px}
-.lbar .pos{margin-left:auto;font:700 15px Archivo,sans-serif;color:var(--mute);white-space:nowrap}
+.lnav{margin-left:auto;display:inline-flex;align-items:center;gap:8px}
+.lnav .pos{font:700 15px Archivo,sans-serif;color:var(--mute);white-space:nowrap;min-width:4.2em;text-align:center;font-variant-numeric:tabular-nums}
+.lnav button{min-height:42px;min-width:42px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--soft);font:800 18px Archivo,sans-serif}
+.lnav button:disabled{opacity:.35;cursor:default}
 select{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--soft);padding:0 12px;font-size:16px;max-width:100%}
 .card{border:1px solid var(--line);border-radius:20px;padding:clamp(18px,3vw,32px);background:var(--bg)}
 .ch{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;color:var(--mute);font-weight:700;font-size:15px}
@@ -193,8 +196,12 @@ select{min-height:44px;border-radius:10px;border:1px solid var(--line);backgroun
   <section class="band lt">
     <div class="lbar">
       <select id="lSec" aria-label="Pilih bahagian"></select>
-      <label class="sw"><input type="checkbox" id="lWeak"> Lemah dahulu</label>
-      <span class="pos" id="lPos">1 / 1</span>
+      <label class="sw"><input type="checkbox" id="lWeak"> Utamakan yang lemah</label>
+      <div class="lnav">
+        <button id="lPrevB" aria-label="Babak sebelumnya" title="Babak sebelumnya">‹</button>
+        <span class="pos" id="lPos">1 / 1</span>
+        <button id="lNextB" aria-label="Babak seterusnya" title="Babak seterusnya">›</button>
+      </div>
     </div>
     <article class="card">
       <div class="ch"><span id="lSecName">Bahagian</span><span id="lTime">0:00</span></div>
@@ -204,10 +211,10 @@ select{min-height:44px;border-radius:10px;border:1px solid var(--line);backgroun
       <div class="seg lv" role="group" aria-label="Tahap bantuan" id="lLvl"><button data-l="1">Teks penuh</button><button data-l="2">Huruf awal</button><button data-l="3">Kata kunci</button><button data-l="4">Kosong</button></div>
       <div class="txt" id="lTxt"></div>
     </article>
-    <p class="hint">Sebut babak ini dengan kuat dahulu, kemudian dedah untuk semak dan nilai diri dengan jujur. Ketik mana-mana perkataan bergaris untuk intai satu perkataan sahaja. Papan kekunci: Space dedah, 1 Lupa, 2 Tersangkut, 3 Lancar, anak panah untuk pindah babak.</p>
+    <p class="hint">Sebut babak ini dengan kuat dahulu, kemudian tekan <b>Tunjuk teks penuh</b> untuk menyemak dan nilai diri dengan jujur. Ketik mana-mana perkataan bergaris untuk mengintai satu perkataan sahaja. Papan kekunci: Space tunjuk teks, 1 Lupa, 2 Tersangkut, 3 Lancar, anak panah ‹/› tukar babak.</p>
   </section>
   <div class="dockw"><div class="dock">
-    <button class="btn" id="lShow">Dedah semua</button><button class="btn" id="lSay">Dengar perlahan</button>
+    <button class="btn" id="lShow">Tunjuk teks penuh</button><button class="btn" id="lSay">Dengar sebutan</button>
     <div class="rate" id="lRate"><button data-r="0">Lupa<small>1 · tahap turun</small></button><button data-r="1">Tersangkut<small>2 · tahap kekal</small></button><button data-r="2">Lancar<small>3 · tahap naik</small></button></div>
   </div></div>
 </main>
@@ -216,47 +223,58 @@ select{min-height:44px;border-radius:10px;border:1px solid var(--line);backgroun
 #v-pentas{position:fixed;inset:0;z-index:10;background:#0c0a09;color:#f6f1ea;grid-template-rows:auto minmax(0,1fr) auto;padding:max(12px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left));--s:1;-webkit-user-select:none;user-select:none}
 body[data-view=pentas] #v-pentas{display:grid}
 body[data-view=pentas]{overflow:hidden}
-#v-pentas::before,#v-pentas::after{position:fixed;top:50%;transform:translateY(-50%);font:800 60px Archivo,sans-serif;color:#4a403a;pointer-events:none}
-#v-pentas::before{content:"‹";left:6px}
-#v-pentas::after{content:"›";right:6px}
 .st-top{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px;align-items:center;padding-bottom:10px;border-bottom:1px solid #2a2420}
 .st-where b{display:block;font:800 19px/1.2 Archivo,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .st-where span{color:#9d938a;font-size:14px}
-.st-clock{text-align:center;border-radius:14px;padding:2px 14px}
+.st-clock{text-align:center;border-radius:14px;padding:4px 14px;border:1px solid transparent;background:none;cursor:pointer}
+.st-clock:hover{border-color:#3a322d}
 .st-clock.flash{animation:flash 1s 3}
 @keyframes flash{50%{background:#ffd23f;color:#170c06}}
-#sClock{display:block;font:800 clamp(40px,6vw,64px)/1 Archivo,sans-serif;font-variant-numeric:tabular-nums}
-.st-clock small{display:block;font-size:14px;color:#9d938a;white-space:nowrap}
+#sClock{display:block;font:800 clamp(36px,5.5vw,58px)/1 Archivo,sans-serif;font-variant-numeric:tabular-nums}
+.st-clock.calm #sClock{font-size:clamp(28px,4vw,42px);color:#d8cfc6}
+.st-clock small{display:block;font-size:13px;color:#9d938a;white-space:nowrap;margin-top:2px}
 .st-right{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
-.pace{font:800 16px Archivo,sans-serif;padding:6px 12px;border-radius:999px;background:#211c19;white-space:nowrap}
+.pace{font:800 15px Archivo,sans-serif;padding:6px 12px;border-radius:999px;background:#211c19;color:#d8cfc6;white-space:nowrap}
+.pace.ok{background:#14291d;color:#8ce99a}
 .pace.ahead{background:#0e2a3b;color:#86d4ff}
+.pace.warn{background:#33240d;color:#ffd23f}
 .pace.late{background:#ff6a33;color:#170c06}
 .st-tools{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px}
 .st-tools .seg{background:#1a1613;border-color:#3a322d}
 .st-tools .seg button{min-height:38px;min-width:0;border:0;background:none;color:#a89e95;border-radius:999px}
 .st-tools .seg .on{background:#f6f1ea;color:#170c06}
 .st-tools button{min-height:44px;min-width:44px;padding:0 12px;border-radius:10px;border:1px solid #3a322d;background:#1a1613;color:#f6f1ea;font:700 14px "Atkinson Hyperlegible",sans-serif}
-.st-main{position:relative;overflow:auto;padding:18px 34px;cursor:pointer;touch-action:pan-y}
+.st-main{position:relative;overflow:auto;padding:16px clamp(12px,2.4vw,28px);cursor:pointer;touch-action:pan-y}
 .sa{display:inline-flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;border:2px solid #ff6a33;background:#24120a;color:#ffd9c8;border-radius:12px;padding:7px 14px;font-size:calc(17px * var(--s));margin:0 8px 8px 0}
 .sa b{color:#ff8a5c;font:800 13px Archivo,sans-serif}
-.st-cue{font:800 calc(clamp(34px,5vw,58px) * var(--s))/1.05 Archivo,sans-serif;color:#ffd23f;margin:8px 0 16px;text-wrap:balance}
-.st-start{font-size:calc(25px * var(--s));font-style:italic;color:#d8cfc6;margin:0 0 14px}
+.st-cue{font:800 calc(clamp(32px,4.8vw,54px) * var(--s))/1.08 Archivo,sans-serif;color:#ffd23f;margin:8px 0 14px;text-wrap:balance}
+.st-start{display:inline-block;background:#1a1512;border-left:4px solid #ffd23f;border-radius:0 10px 10px 0;padding:8px 14px;font-size:calc(23px * var(--s));color:#f3ece4;margin:0 0 16px}
+.st-start small{display:block;font:800 12px/1.2 Archivo,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#ffd23f;margin-bottom:3px}
 .st-lines{list-style:none;margin:0;padding:0;display:grid;gap:12px}
 .st-lines li b{color:#ff8a5c}
-.st-lines li{font-size:calc(27px * var(--s));line-height:1.3;padding-left:24px;position:relative}
+.st-lines li{font-size:calc(27px * var(--s));line-height:1.35;padding-left:24px;position:relative}
 .st-lines li::before{content:"";position:absolute;left:0;top:.5em;width:10px;height:10px;border-radius:50%;background:#ff6a33}
-.st-lines li.x{color:#857b73}
-.st-lines i{color:#5c534c;font-style:normal}
-.st-lines .br,.st-full .br{color:#86d4ff}
-.st-full{font-size:calc(25px * var(--s));line-height:1.6}
+.st-lines li.x{color:#9d938a}
+.st-lines i{color:#6e635b;font-style:normal}
+.st-lines .br,.st-full .br{color:#86d4ff;font-weight:700}
+.st-full{display:grid;gap:14px;font-size:calc(25px * var(--s));line-height:1.5}
+.st-full p{margin:0;padding-left:14px;border-left:3px solid #3a322d}
+.st-full p:first-child{border-left-color:#ffd23f}
 .st-full .kw{color:#ff8a5c}
-.st-resc{margin-top:18px;border-top:1px dashed #3a322d;padding-top:12px;color:#c9bfb6;font-size:calc(18px * var(--s))}
-.st-resc b{color:#ff8a5c}
-.rv .st-cue::after{content:"  · teks penuh";font-size:.42em;color:#9d938a}
-.st-foot{border-top:1px solid #2a2420;padding-top:10px;display:grid;gap:9px}
-.st-next{font-size:calc(20px * var(--s));color:#9d938a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.st-resc{margin-top:18px;border-top:1px dashed #3a322d;padding-top:12px;color:#d8cfc6;font-size:calc(18px * var(--s));display:grid;gap:6px}
+.st-resc b{color:#ffd23f;font:800 14px Archivo,sans-serif;text-transform:uppercase;letter-spacing:.03em}
+.st-resc span{display:block;padding-left:12px;border-left:2px solid #ff6a33}
+.rv .st-cue::after{content:"  · ayat penuh";font-size:.42em;color:#9d938a}
+.st-foot{border-top:1px solid #2a2420;padding-top:10px;display:grid;gap:8px}
+.st-next{font-size:calc(18px * var(--s));color:#9d938a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .st-next b{color:#f6f1ea}
-.st-prog{display:flex;gap:2px;height:9px}
+.st-nav{display:grid;grid-template-columns:minmax(96px,1fr) minmax(150px,1.5fr) minmax(130px,1.5fr);gap:10px}
+.st-nav button{min-height:54px;border-radius:14px;border:1px solid #3a322d;background:#1a1613;color:#f6f1ea;font:800 18px/1.15 Archivo,sans-serif;padding:6px 14px;display:flex;align-items:center;justify-content:center;gap:6px}
+.st-nav button:disabled{opacity:.35;cursor:default}
+.st-nav .rev{border-color:#ffd23f;background:#261f0d;color:#ffd23f}
+.st-nav .rev.on{background:#ffd23f;color:#170c06}
+.st-nav .adv{background:#ff6a33;border-color:#ff6a33;color:#170c06}
+.st-prog{display:flex;gap:2px;height:8px}
 .st-prog i{flex:var(--w) 1 0;background:#2e2723;border-radius:2px}
 .st-prog i.done{background:#ff6a33}
 .st-prog i.cur{background:#ffd23f}
@@ -271,8 +289,8 @@ body[data-view=pentas]{overflow:hidden}
 .ovp .seg{background:#211c19;border-color:#3a322d}
 .ovp .seg button{color:#a89e95}
 .ovp .seg .on{background:#f6f1ea;color:#170c06}
-.zones{display:grid;grid-template-columns:28fr 30fr 42fr;gap:6px;margin:14px 0;font-size:15px;text-align:center}
-.zones span{border:1px dashed #4a403a;border-radius:10px;padding:12px 6px}
+.zones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0;font-size:15px;text-align:center}
+.zones span{border:1px dashed #4a403a;border-radius:10px;padding:12px 8px}
 .ovp .ring{background:radial-gradient(circle,#ff6a33 0 46%,rgba(255,106,51,.22) 47% 100%);color:#170c06;width:112px;height:112px}
 .startgrid{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;margin-top:8px}
 .wl{font-size:15px;color:#ffd23f}
@@ -287,12 +305,13 @@ body[data-view=pentas]{overflow:hidden}
 .ovp table.rt th{color:#a89e95}
 .ovp .late{color:#ff8a5c}
 .tot{font:800 clamp(28px,4vw,40px)/1.1 Archivo,sans-serif;margin:4px 0 12px}
-@media(max-width:700px){.st-top{grid-template-columns:minmax(0,1fr) auto}.st-right{grid-column:1/-1;flex-direction:row;flex-wrap:wrap;justify-content:space-between;align-items:center}.st-main{padding:14px 18px}}
+@media(max-width:700px){.st-top{grid-template-columns:minmax(0,1fr) auto}.st-right{grid-column:1/-1;flex-direction:row;flex-wrap:wrap;justify-content:space-between;align-items:center}.st-main{padding:12px 14px}}
+@media(max-width:560px){.st-nav{grid-template-columns:auto 1fr 1.1fr}.st-nav button{font-size:16px;padding:6px 10px}}
 </style>
 <main id="v-pentas" class="view" aria-label="Mod pentas">
   <div class="st-top">
     <div class="st-where"><b id="sSec">Bahagian</b><span id="sPos">Babak 1</span></div>
-    <div class="st-clock" id="sClk"><span id="sClock">0:00</span><small id="sLeft">baki 10:00</small></div>
+    <button type="button" class="st-clock" id="sClk" title="Ketik untuk tukar antara jam penuh dan jam tenang (tanpa detik saat)"><span id="sClock">0:00</span><small id="sLeft">baki 10:00</small></button>
     <div class="st-right">
       <span class="pace" id="sPace">Belum mula</span>
       <div class="st-tools">
@@ -309,18 +328,23 @@ body[data-view=pentas]{overflow:hidden}
   </div>
   <div class="st-foot">
     <div class="st-next">Seterusnya › <b id="sNext"></b></div>
+    <div class="st-nav">
+      <button type="button" id="sPrev">‹ Undur</button>
+      <button type="button" class="rev" id="sRev">Tunjuk ayat penuh</button>
+      <button type="button" class="adv" id="sAdv">Seterusnya ›</button>
+    </div>
     <div class="st-prog" id="sProg"></div>
   </div>
 
   <div class="ov" id="ovStart">
     <div class="ovp">
-      <h2>Sedia untuk naik pentas</h2>
+      <h2>Sedia untuk naik ke pentas</h2>
       <div class="seg" role="group" aria-label="Versi skrip"><button data-ver="penuh">Pitching 10 minit</button><button data-ver="ringkas">Versi ringkas 3 minit</button></div>
-      <div class="zones" aria-hidden="true"><span>Ketik kiri<br>undur</span><span>Ketik tengah<br>teks penuh</span><span>Ketik kanan<br>babak seterusnya</span></div>
-      <p>Leret ke kiri atau kanan juga boleh. Pemetik pembentangan Bluetooth yang dipasang pada iPad turut berfungsi.</p>
+      <div class="zones" aria-hidden="true"><span><b>‹ Undur</b><br>butang kiri / leret kanan</span><span><b>Tunjuk ayat penuh</b><br>butang tengah / ketik teks</span><span><b>Seterusnya ›</b><br>butang kanan / leret kiri</span></div>
+      <p>Ketik pada jam di atas jika mahu <b>Mod Jam Tenang</b> (tanpa detik saat yang mencemaskan). Alat kawalan slaid (clicker) Bluetooth pada iPad turut berfungsi.</p>
       <div class="startgrid">
         <button class="ring" id="calmB" aria-label="Mula latihan pernafasan 60 saat"><span>Tenang</span></button>
-        <div><p>Ketik bulatan untuk pernafasan 60 saat sementara menunggu giliran.</p><p class="wl" id="wlTxt"></p></div>
+        <div><p>Ketik bulatan untuk latihan pernafasan 60 saat sementara menunggu giliran.</p><p class="wl" id="wlTxt"></p></div>
       </div>
       <div class="ovr"><button class="big" id="sGo">Mula dan jalankan jam</button><button class="gh" id="sNoGo">Lihat dahulu tanpa jam</button><button class="gh" id="sExit2">Keluar</button></div>
     </div>
@@ -335,7 +359,7 @@ body[data-view=pentas]{overflow:hidden}
   <div class="ov" id="ovQA" hidden>
     <div class="ovp">
       <h2>Soal jawab</h2>
-      <p>Ketik soalan untuk lihat kata kunci jawapan. Jawab dalam 20 saat.</p>
+      <p>Ketik soalan untuk melihat kata kunci jawapan. Sasarkan jawapan padat dalam 20 saat.</p>
       <div class="qa" id="qaList"></div>
       <div class="ovr"><button class="gh" data-close>Tutup</button></div>
     </div>
@@ -366,22 +390,22 @@ body[data-view=pentas]{overflow:hidden}
 <main id="v-edit" class="view">
   <section class="band ed">
     <h1>Edit skrip</h1>
-    <p>Ubah ayat, kata kunci atau susunan babak di sini. Perubahan disimpan dalam pelayar peranti ini sahaja, jadi edit terus pada iPad yang akan dibawa ke pentas.</p>
+    <p>Ubah ayat, kata kunci atau susunan babak di sini. Perubahan disimpan dalam pelayar peranti ini sahaja, jadi sunting terus pada iPad yang akan dibawa ke pentas.</p>
     <div class="edbar"><span>Versi: <b id="eVer">10 minit</b></span><button class="btn pri" id="eSave">Simpan</button><button class="btn" id="eReset">Pulih skrip asal</button><button class="btn" id="eCopy">Salin teks</button></div>
     <textarea id="eTxt" spellcheck="false" aria-label="Teks skrip"></textarea>
     <p id="eMsg"></p>
     <details class="fmt">
       <summary>Format skrip</summary>
       <div class="scroll"><table>
-        <tr><td><code># Nama bahagian | 2:15</code></td><td>Bahagian baharu. Masa mula boleh diletak selepas |.</td></tr>
-        <tr><td><code>## Label babak | 2:45</code></td><td>Babak baharu. Label ini ialah petunjuk utama di pentas. Babak tanpa masa diberi anggaran ikut bilangan perkataan.</td></tr>
-        <tr><td><code>&gt; Space → Kenali</code></td><td>Tindakan di laptop, dipapar dalam kotak oren.</td></tr>
+        <tr><td><code># Nama bahagian | 2:15</code></td><td>Bahagian baharu. Masa mula boleh diletakkan selepas |.</td></tr>
+        <tr><td><code>## Label babak | 2:45</code></td><td>Babak baharu. Label ini ialah petunjuk utama di pentas. Babak tanpa masa diberi anggaran mengikut bilangan perkataan.</td></tr>
+        <tr><td><code>&gt; Space → Kenali</code></td><td>Tindakan pada laptop, dipaparkan dalam kotak oren.</td></tr>
         <tr><td><code>*kata kunci*</code></td><td>Perkataan yang kekal kelihatan dalam mod Kata kunci.</td></tr>
-        <tr><td><code>[kod bilik]</code></td><td>Dibaca terus dari skrin; sentiasa kelihatan.</td></tr>
+        <tr><td><code>[kod bilik]</code></td><td>Dibaca terus daripada skrin; sentiasa kelihatan.</td></tr>
         <tr><td><code>?? Soalan penilai</code></td><td>Soalan S&amp;J. Baris seterusnya ialah jawapan.</td></tr>
         <tr><td><code>!! Masalah =&gt; Tindakan</code></td><td>Satu baris Pelan B.</td></tr>
-        <tr><td><code>~ Ayat penyelamat</code></td><td>Ayat sambungan bila tersangkut, dipapar dengan teks penuh.</td></tr>
-        <tr><td><code>@durasi 10:00</code> · <code>@kad 5:00, 8:00</code></td><td>Jumlah masa dan masa kad amaran.</td></tr>
+        <tr><td><code>~ Ayat penyelamat</code></td><td>Ayat jambatan apabila tersangkut, dipaparkan bersama teks penuh.</td></tr>
+        <tr><td><code>@durasi 10:00</code> · <code>@kad 5:00, 8:00</code></td><td>Jumlah masa keseluruhan dan masa kad amaran.</td></tr>
       </table></div>
     </details>
   </section>
@@ -401,159 +425,159 @@ penuh: `@tajuk Pitch ZAP! Lab, 10 minit
 @durasi 10:00
 @kad 5:00, 8:00, 9:00
 
-# Cangkuk dan masalah | 0:00
+# Pembuka dan masalah | 0:00
 ## Salam dan pasukan
-> Lobi guru.html?k=2026 di projektor. Kelas Demo aktif (S). Sabotaj sensor cahaya sudah dipilih.
+> Lobi guru.html?k=2026 pada projektor. Kelas Demo aktif (S). Sabotaj sensor cahaya sudah dipilih.
 Assalamualaikum dan salam sejahtera. Saya *Abraham Ebban*, guru *Reka Cipta* SMK Badin, bersama rakan sepasukan saya, *Cikgu Debbie Sandyrilla* dan *Cikgu Jaclen*.
 
 ## Kelas jadi sunyi
-Tuan-tuan, murid saya boleh *hafal* bahawa sistem kawalan ada *input, proses dan output*. Tapi bila saya tanya, “Kalau *sensor ini rosak*, apa jadi pada *lampu*?”, kelas terus *sunyi*.
+Tuan-tuan dan puan-puan, murid saya memang boleh *hafal* — sistem kawalan ada *input, proses dan output*. Tapi bila saya tanya, “Kalau *sensor ini rosak*, apa jadi pada *lampu*?”, satu kelas terus *sunyi*.
 
 ## Isyarat tak nampak
-Masalahnya, *isyarat elektrik tak boleh dilihat*. Murid *hafal tanpa memahami* aliran, dan ramai tersekat di *TP1 dan TP2* untuk topik Sistem Kawalan.
+Puncanya mudah — *isyarat elektrik tak nampak* di mata. Murid sekadar *hafal tanpa faham* alirannya. Akibatnya, ramai sangkut pada *TP1 dan TP2* bagi topik Sistem Kawalan.
 
 ## Guru tahu terlambat
-Yang paling membimbangkan saya, saya *tak tahu siapa* yang salah faham dan *apa salah fahamnya*, sehinggalah *keputusan peperiksaan* keluar. Waktu itu sudah *terlambat*.
+Paling merisaukan saya, saya *tak tahu siapa* yang keliru dan *apa yang mereka salah faham* — sampailah *keputusan peperiksaan* keluar. Masa itu, semuanya dah *terlambat*.
 
 # Inovasi ZAP! Lab
 ## ZAP! Lab, Zon Analisis Punca
-Jadi saya bina *ZAP! Lab*, iaitu *Zon Analisis Punca*. Idea asasnya mudah: *juruteknik belajar daripada kerosakan*. Setiap pusingan ada *tiga langkah*.
+Sebab itulah kami bina *ZAP! Lab*, iaitu *Zon Analisis Punca*. Konsepnya mudah: *juruteknik belajar daripada kerosakan*. Setiap pusingan cuma ada *tiga langkah*.
 
 ## Ramal, Sabotaj, Terang
-Pertama, *RAMAL*: saya *rosakkan satu komponen*, dan murid *meramal* apa yang akan berlaku. Kedua, *SABOTAJ*: simulasi dijalankan, dan semua orang *nampak kesannya*, termasuk *isyarat yang biasanya tak kelihatan*. Ketiga, *TERANG*: murid *memilih penjelasan*, dan *salah faham yang paling ramai* terus terpapar di skrin saya.
+Pertama, *RAMAL* — saya *rosakkan satu komponen*, murid teka apa bakal jadi. Kedua, *SABOTAJ* — kita *uji dalam simulasi*. Semua terus *nampak kesannya*, termasuk *aliran isyarat* tadi. Ketiga, *TERANG* — murid *pilih sebabnya*, dan *salah faham paling ketara* terus keluar di skrin saya.
 
 ## Asas pedagogi dan privasi
-Ia dibina atas strategi *Ramal–Perhati–Terang* dalam pendidikan sains, dengan tambahan unsur *sabotaj* yang memaksa murid *menganalisis, bukan sekadar mengingat*. Murid *tidak perlu akaun*, hanya *kod bilik dan nama samaran*. *Tiada data murid* disimpan.
+Kaedah ini berasaskan strategi *Ramal–Perhati–Terang* dalam sains. Bezanya, unsur *sabotaj* tadi memaksa murid *menganalisis, bukan sekadar menghafal*. Murid pun *tak perlu akaun* — cukup guna *kod bilik dan nama samaran*. *Tiada data peribadi* disimpan.
 
 ## Ajak penilai imbas QR
-> Q untuk besarkan QR, Esc untuk tutup.
-Cara terbaik untuk memahaminya ialah *mengalaminya sendiri*. Di skrin ini sudah ada *24 murid simulasi* yang mewakili sebuah kelas. Tuan-tuan juga boleh menyertai: *imbas QR* ini atau masukkan kod [kod bilik]. Untuk *6 minit* seterusnya, tuan-tuan ialah *murid Tingkatan 5* saya.
+> Tekan Q untuk besarkan QR, Esc untuk tutup.
+Daripada saya cerita panjang, jemput *cuba sendiri*. Di skrin sudah ada *24 murid simulasi* mewakili satu kelas. Para penilai boleh turut serta — *imbas kod QR* ini atau masukkan kod [kod bilik]. Untuk *6 minit* seterusnya, tuan-tuan dan puan-puan ialah *murid Tingkatan 5* saya!
 
 # Demo Ramal | 2:15
 ## Kenali sistem | 2:15
-> Space → Kenali. Klik kotak Persekitaran untuk togol Siang ↔ Malam.
-Ini *lampu jalan automatik*. *Sensor cahaya* ialah *INPUT*, *pengawal* ialah *PROSES*, *lampu* ialah *OUTPUT*. Waktu *siang*, sensor membaca *terang* dan lampu *padam*. [togol Malam] Waktu *malam*, sensor membaca *gelap* dan lampu *menyala*. *Anak panah hijau* ini ialah *isyarat* yang murid biasanya tak nampak.
+> Space → Kenali. Klik kotak Persekitaran untuk tukar Siang ↔ Malam.
+Ini *lampu jalan automatik*. *Sensor cahaya* ialah *INPUT*, *pengawal* ialah *PROSES*, dan *lampu* ialah *OUTPUT*. Waktu *siang*, sensor kesan *cahaya terang*, jadi lampu *padam*. [tukar ke Malam] Waktu *malam*, sensor kesan *gelap*, lampu pun *menyala*. *Anak panah hijau* inilah *aliran isyarat* yang selama ini murid tak nampak.
 
 ## RAMAL | 2:45
 > Space. Jawapan kelas demo terisi sendiri dalam kira-kira 3 saat.
-Sekarang saya *sabotaj*. *Sensor cahaya ditutup* dengan *pita hitam*, dan sekarang *waktu siang*. Apa yang berlaku pada *lampu*? Sila *jawab di telefon*. Perhatikan, *status setiap komponen disorokkan*, jadi tuan-tuan perlu *berfikir sendiri*.
+Sekarang kita *sabotaj*. Saya *tutup sensor cahaya* guna *pita hitam* pada *waktu siang*. Agak-agak, apa jadi pada *lampu*? Sila *undi di telefon*. Cuba tengok, *status komponen saya sorokkan* — jadi kita kena *fikir sendiri*.
 
 ## SABOTAJ | 3:30
-> Space. Baca peratus dari skrin.
-Kita jalankan. Lampu *MENYALA pada waktu siang*. Dalam *kelas simulasi* ini, [X] peratus meramal betul. Yang memilih *‘padam’* meramal ikut *pengalaman*, bukan ikut *aliran isyarat*. Maklumat ini *tak pernah saya dapat* dalam kelas biasa.
+> Space. Baca peratus daripada skrin.
+Mari kita uji! Lampu *MENYALA walaupun waktu siang*. Dalam *kelas simulasi* ini, [X] peratus teka tepat. Yang pilih *‘padam’* tadi menjawab ikut *kebiasaan harian*, bukan ikut *aliran isyarat*. Dalam kelas biasa, *saya takkan dapat kesan* silap ini.
 
 ## TERANG | 4:15
 > Space
-Ramalan yang betul *belum tentu bermakna faham*. Jadi soalan kedua: *mengapa*? Pilih *penjelasan yang paling tepat*.
+Teka betul *belum tentu betul-betul faham*, kan? Jadi soalan kedua: *kenapa* lampu menyala? Sila pilih *sebab yang paling tepat*.
 
 ## Rumusan | 5:15
 > Space
-*Salah faham paling ramai* ialah [baca dari skrin]. *Nota di bawahnya* memberitahu saya *apa yang perlu diajar semula*. Dalam kelas, saya *berhenti di sini dan berbincang*. Saya *tak perlu menunggu peperiksaan*. Pada masa yang sama, *telefon setiap murid* yang tersilap menerima *nota mengapa* jawapannya kurang tepat.
+Lihat di skrin — *salah faham paling ketara* ialah [baca dari skrin]. *Nota di bawahnya* terus beri panduan *apa yang perlu saya terangkan semula*. Dalam kelas, saya boleh *terus berhenti dan bincang* — *tak payah tunggu peperiksaan*. Serentak itu, *murid yang tersilap* terus dapat *nota maklum balas* di telefon tentang sebab jawapan mereka kurang tepat.
 
 # Detektif dan Laporan PBD | 6:15
 ## Detektif: sistem tertutup
 > Space → 2 → D → biarkan “Rawak & rahsia” → Space. Jangan pilih sabotaj dari menu.
-Sekarang tahap lebih tinggi: *mod Detektif*. Pusingan tadi *sistem kawalan terbuka*. Ini pula *sistem kawalan tertutup* dengan *gelung maklum balas*, seperti dalam *SP 11.4.1*: *sistem siram pokok automatik*. Satu komponen telah *disabotaj secara rawak*, dan *saya sendiri pun tak tahu* yang mana. *Bandingkan bacaan* setiap komponen dengan *apa yang sepatutnya berlaku*, kemudian *cari bahagian yang rosak*.
+Kita naik setahap lagi: *mod Detektif*. Tadi *sistem kawalan terbuka*. Kali ini *sistem kawalan tertutup* yang ada *maklum balas* — iaitu *penyiram pokok automatik* dalam silibus *SP 11.4.1*. Satu komponen *disabotaj secara rawak*, malah *saya sendiri pun tak tahu* yang mana! Cuba *bandingkan bacaan* semasa dengan keadaan normal, dan *cari komponen yang rosak*.
 
 ## Dedah punca
-> Space lagi untuk dedah.
-[Baca jawapan dan penerangan.] Inilah kemahiran *juruteknik sebenar*: menyelesaikan masalah *dengan bukti, bukan meneka*.
+> Space sekali lagi untuk tunjuk jawapan.
+[Baca jawapan dan penerangan di skrin] Inilah kemahiran *juruteknik sebenar* — selesaikan masalah *berdasarkan bukti, bukan meneka*.
 
 ## Juruteknik terbaik | 7:45
 > Tamat sesi.
-Tahniah kepada *juruteknik terbaik* kita, [nama teratas]!
+Tahniah kepada *juruteknik terbaik* kita hari ini, [nama teratas]!
 
 ## Laporan PBD
 > Lihat Laporan Sesi.
-Sebaik sesi tamat, laporan ini *terjana sendiri*: pencapaian mengikut tahap *TP3 hingga TP6*, *miskonsepsi utama* dan *cadangan tindakan susulan* guru. Ia boleh *dicetak atau disimpan sebagai PDF* untuk *rekod PBD*.
+Habis sahaja sesi, laporan ini *terjana automatik* — lengkap ikut *TP3 hingga TP6*, *salah faham utama*, dan *cadangan tindakan susulan*. Guru boleh terus *cetak atau simpan PDF* sebagai *rekod PBD*.
 
 # Impak dan penutup | 8:30
 ## Impak 1: data
 > Kekal pada Laporan Sesi.
-*Tiga perkara* tentang impak. Pertama, *data*. Setiap sesi menghasilkan *Laporan PBD* dan *data kelas tanpa nama*. Pada *2027*, saya akan menjalankannya dengan murid Reka Cipta Tingkatan 5, dengan *ujian pra dan pasca TP*, *perbandingan dengan kohort 2026*, dan *soal selidik murid*.
+Ada *tiga impak utama* ZAP! Lab. Pertama, *data pentaksiran*. Setiap sesi terus hasilkan *Laporan PBD* dan *data kelas tanpa nama*. Untuk tahun *2027*, kami akan jalankan kajian penuh bersama murid Reka Cipta Tingkatan 5 — lengkap melalui *ujian pra dan pasca TP*, *perbandingan kohort 2026*, serta *soal selidik murid*.
 
 ## Impak 2: kos dan akses
-Kedua, *kos dan akses*. Kosnya *hampir sifar* dan ia berjalan pada *telefon atau Chromebook* yang sudah ada. Kalau *internet putus*, simulasi tetap berjalan dengan *murid mengangkat tangan*.
+Kedua, *kos dan capaian*. Kos binaannya *hampir sifar*, dan boleh terus dibuka pada *telefon atau Chromebook* sedia ada. Kalau *internet terputus* sekalipun, simulasi di hadapan kelas tetap jalan — murid cuma perlu *angkat tangan* untuk mengundi.
 
 ## Impak 3: perluasan
-Ketiga, *perluasan*. Setiap senario *ditulis sebagai data*. Hari ini *lampu jalan, siram pokok dan kipas*. Esok, *litar dalam Sains*, *sistem dalam RBT*, atau *kitaran dalam Geografi*.
+Ketiga, *mudah diperluas*. Senario sistem ini dibina secara *modular* tanpa perlu ubah kod asal. Hari ini untuk *lampu jalan, penyiram pokok dan kipas*. Esok, konsep sama boleh terus guna untuk *litar Sains*, *projek RBT*, atau *kitaran Geografi*.
 
 ## Lebih 20 sistem
-ZAP! Lab ialah antara *lebih 20 sistem digital* yang kami bangunkan di SMK Badin. Semuanya boleh dilihat *di gerai kami* selepas majlis ini. Tetapi yang ini *lahir terus dari bilik darjah*.
+ZAP! Lab ialah satu daripada *lebih 20 sistem digital* yang kami bangunkan di SMK Badin. Semuanya boleh dicuba di *reruai pameran kami* selepas ini. Bezanya, sistem yang satu ini *lahir terus daripada masalah bilik darjah* saya sendiri.
 
 ## Ayat penutup
-> Pandang penilai, bukan skrin.
-Kita *tak boleh lihat isyarat elektrik*. Tetapi dengan ZAP! Lab, kita boleh *lihat pemikiran murid*. *Badin Hebat, Badin Fly High!* Terima kasih.
+> Pandang barisan penilai, bukan skrin.
+Kita memang *tak nampak isyarat elektrik*. Tapi dengan ZAP! Lab, kita dapat *nampak cara murid berfikir*. *Badin Hebat, Badin Fly High!* Terima kasih.
 
 # Soal jawab, Pelan B dan ayat penyelamat
 ?? Apa bezanya dengan Kahoot atau Quizizz?
-Ini *bukan kuiz hafalan*. Ia *simulasi yang menyuntik kerosakan*. Soalan ramal dan soalan terang *berpasangan* untuk *mendiagnosis salah faham* tentang aliran *input → proses → output*, dan *guru mengawal sabotaj* secara langsung.
+ZAP! Lab *bukan kuiz hafalan*, tetapi *simulasi kerosakan interaktif*. Soalan ramal dan terang *digandingkan* khusus untuk *mengesan punca salah faham* aliran *input → proses → output*, sementara *guru mengawal sabotaj* secara langsung.
 ?? Mana bukti impaknya?
-Ini *prototaip*. Bukti akan dikumpul pada *2027* melalui *ujian pra dan pasca TP*, *peratus ramalan betul* bagi setiap pusingan (*CSV automatik*), dan *soal selidik murid*.
+Sistem ini pada fasa *prototaip sedia guna*. Bukti empirikal akan dikumpul pada sesi *2027* melalui *ujian pra dan pasca TP*, *rekod peratus ramalan betul* (*CSV automatik*), dan *soal selidik murid*.
 ?? Bagaimana jika murid tiada telefon?
-Main *ikut kumpulan*, satu peranti satu kumpulan, atau guna *Chromebook*. Jika *tiada internet*, simulasi tetap berjalan dengan *murid angkat tangan*.
+Boleh main *secara berkumpulan* — satu peranti untuk satu kumpulan, atau guna *Chromebook sekolah*. Jika *tiada internet* langsung, simulasi di projektor tetap berfungsi dan *murid mengundi dengan angkat tangan*.
 ?? Bagaimana dengan data peribadi murid?
-*Tiada akaun dan tiada simpanan*. Telefon dan skrin guru berhubung secara *masa nyata sahaja*. Data yang dimuat turun hanyalah *peratus kelas, tanpa nama*.
+*Tiada akaun dan tiada data peribadi disimpan*. Telefon murid dan skrin guru hanya berhubung *secara langsung ketika sesi berjalan*. Data yang dimuat turun hanyalah *peratus keseluruhan kelas tanpa nama*.
 ?? Boleh guna untuk subjek lain?
-Boleh. Setiap senario *ditulis sebagai data*: komponen, sabotaj, soalan dan nota salah faham. Langkah seterusnya ialah *editor senario* supaya *guru lain boleh membina senario sendiri*.
+Sangat boleh. Setiap senario dibina secara *modular* — lengkap komponen, sabotaj, soalan dan nota salah faham. Fasa seterusnya ialah *pembina senario* supaya *guru subjek lain boleh hasilkan simulasi sendiri*.
 ?? Berapa kosnya dan adakah ia mampan?
-*Hampir RM0*. Ia berjalan atas *tier percuma Vercel dan Supabase*, dan dibangunkan *di luar waktu PdP*.
+Kos operasi *hampir RM0*. Sistem ini menggunakan *pelan percuma Vercel dan Supabase*, serta dibangunkan sepenuhnya *di luar waktu PdP*.
 ?? Kenapa guna konsep “sabotaj”?
-*Juruteknik belajar daripada kerosakan*. Mencari punca kerosakan memaksa murid *menganalisis dan menilai (KBAT)*, bukan sekadar mengingat.
-?? Penderia dalam DSKP 11.4.3 (sentuh, infra merah, warna, pergerakan) tiada dalam ZAP! Lab?
-Senario *ditulis sebagai data*, jadi *penderia infra merah atau pergerakan* boleh ditambah sebagai *senario seterusnya*.
+Kerana *juruteknik belajar daripada kerosakan*. Mencari punca komponen rosak memaksa murid *menganalisis dan menilai (KBAT)*, bukan sekadar menghafal definisi.
+?? Penderia dalam DSKP 11.4.3 (sentuh, inframerah, warna, pergerakan) tiada dalam ZAP! Lab?
+Seni bina senario kami adalah *modular*, jadi *penderia inframerah, warna atau pergerakan* dalam DSKP 11.4.3 boleh terus ditambah sebagai *modul senario seterusnya*.
 
-!! Penilai lambat mengimbas, skrin lobi kosong => Kelas Demo (S) sudah aktif, jadi lobi penuh dan jawapan terisi sendiri. Penilai yang lambat masih boleh menyertai.
-!! Telefon penilai tak dapat membaca QR => Sebut kod 4 digit dengan kuat. Alamat pendek juga dipaparkan bawah QR.
-!! WiFi dewan lemah => Laptop guna hotspot telefon sendiri. Telefon penilai guna data mudah alih masing-masing.
-!! Status bertukar “Luar talian” => Simulasi tetap berjalan. Minta penilai angkat tangan (segi tiga, berlian atau bulatan) dan teruskan skrip yang sama.
-!! Laptop atau projektor bermasalah => Mainkan video sandaran ZAP! Lab (75 saat) dari laptop atau USB.
-!! Tersilap tekan di laptop => Kekunci ← atau butang ◀ mengundur satu langkah tanpa kehilangan jawapan.
-!! Terlajak dalam 10 minit => Langkau pusingan Detektif dahulu, kemudian tunjuk Laporan PBD sekilas sahaja.
-!! Pitching dipendekkan bawah 5 minit => Tukar ke versi ringkas 3 minit dengan butang di bawah.
+!! Penilai lambat mengimbas, skrin lobi kosong => Kelas Demo (S) sudah aktif, jadi lobi penuh dan jawapan terisi sendiri. Penilai yang lambat masih boleh turut serta.
+!! Telefon penilai tak dapat membaca QR => Sebut kod 4 digit dengan jelas. Pautan pendek juga terpapar di bawah kod QR.
+!! WiFi dewan lemah => Sambungkan laptop ke hotspot telefon sendiri. Telefon penilai guna data mudah alih masing-masing.
+!! Status bertukar “Luar talian” => Simulasi tetap berjalan seperti biasa. Jemput penilai angkat tangan (segi tiga, berlian atau bulatan) dan teruskan skrip.
+!! Laptop atau projektor bermasalah => Mainkan video sandaran ZAP! Lab (75 saat) daripada laptop atau pemacu USB.
+!! Tersilap tekan pada laptop => Tekan kekunci ← atau butang ◀ untuk undur satu langkah tanpa hilang jawapan kelas.
+!! Masa terlajak dalam sesi 10 minit => Langkau pusingan Detektif dahulu, dan terus tunjuk Laporan PBD secara ringkas.
+!! Masa pembentangan dipendekkan kepada bawah 5 minit => Tukar terus ke versi ringkas 3 minit menggunakan butang di bawah.
 
-~ Mari kita lihat apa yang berlaku di skrin ini.
-~ Perkara paling penting di sini: murid dapat melihat apa yang biasanya tak kelihatan.
-~ Saya ulang sekali lagi, kerana bahagian ini penting.
+~ Cuba kita perhatikan apa yang berlaku pada skrin sekarang.
+~ Sebenarnya tuan-tuan dan puan-puan, bahagian inilah nadi utama ZAP! Lab.
+~ Persoalannya, bagaimana ini membantu guru di dalam bilik darjah?
 `,
 ringkas: `@tajuk Pitch ZAP! Lab, versi ringkas 3 minit
 @durasi 3:00
 
-# Cangkuk dan masalah | 0:00
+# Pembuka dan masalah | 0:00
 ## Kelas jadi sunyi | 0:00
-> guru.html sudah di lobi. QR besar dan kod bilik terpapar.
-Assalamualaikum dan salam sejahtera. Tuan-tuan, murid saya boleh *hafal* bahawa sistem kawalan ada *input, proses dan output*. Tapi bila saya tanya, “Kalau *sensor ini rosak*, apa jadi pada *lampu*?”, kelas terus *sunyi*.
+> Paparan guru.html sudah pada lobi. QR besar dan kod bilik terpapar.
+Assalamualaikum dan salam sejahtera. Tuan-tuan dan puan-puan, murid saya memang boleh *hafal* — sistem kawalan ada *input, proses dan output*. Tapi bila saya tanya, “Kalau *sensor ini rosak*, apa jadi pada *lampu*?”, satu kelas terus *sunyi*.
 
 ## Isyarat tak nampak | 0:20
-> Kekal di lobi.
-*Isyarat elektrik tak boleh dilihat*. Jadi murid *hafal tanpa faham*, dan ramai tersekat di *TP1 dan TP2* untuk Sistem Kawalan. Masalah paling besar: saya *tak tahu siapa yang salah faham* sehinggalah *keputusan peperiksaan* keluar.
+> Kekal pada paparan lobi.
+Puncanya, *isyarat elektrik tak nampak* di mata. Murid *hafal tanpa faham*, lalu ramai sangkut pada *TP1 dan TP2*. Paling merisaukan: saya *tak tahu siapa yang salah faham* sampailah *keputusan peperiksaan* keluar.
 
 # Inovasi dan QR
 ## ZAP! Lab, tiga langkah | 0:45
-> Tunjuk tiga lencana RAMAL · SABOTAJ · TERANG di atas skrin.
-Jadi saya bina *ZAP! Lab*, iaitu *Zon Analisis Punca*, dengan tiga langkah: *Ramal, Sabotaj, Terang*. Saya *rosakkan satu komponen*. Murid *meramal* apa yang akan berlaku, kami *jalankan simulasi*, dan murid *menerangkan sebabnya*.
+> Tunjuk tiga lencana RAMAL · SABOTAJ · TERANG pada skrin.
+Jadi kami bina *ZAP! Lab* — *Zon Analisis Punca*, dengan tiga langkah mudah: *Ramal, Sabotaj, Terang*. Saya *rosakkan satu komponen*, murid *teka kesannya*, kita *uji dalam simulasi*, dan murid *pilih sebabnya*.
 
 ## Imbas QR | 1:00
-> Tunggu sehingga nama penilai muncul sebagai cip di lobi.
-Sekarang, sila keluarkan telefon tuan-tuan dan *imbas QR* ini. Untuk *60 saat* seterusnya, tuan-tuan ialah *murid Tingkatan 5* saya.
+> Tunggu sehingga nama penilai muncul sebagai cip pada lobi.
+Sekarang, jemput keluarkan telefon dan *imbas kod QR* ini. Untuk *60 saat* seterusnya, tuan-tuan dan puan-puan ialah *murid Tingkatan 5* saya!
 
 # Demo
 ## RAMAL | 1:20
 > Space dua kali (Kenali → RAMAL). Tunggu bar “menjawab” penuh.
-Ini *lampu jalan automatik*. Saya *tutup sensor cahayanya* dengan *pita hitam*. Sekarang *waktu siang*. Apa yang berlaku pada *lampu*? Sila *jawab di telefon*.
+Ini *lampu jalan automatik*. Saya *tutup sensor cahayanya* guna *pita hitam* pada *waktu siang*. Agak-agak, apa jadi pada *lampu*? Sila *undi di telefon*.
 
 ## SABOTAJ | 1:45
 > Space (SABOTAJ). Baca peratus dan tunjuk bar pilihan yang salah.
-Kita jalankan. Lampu *MENYALA pada waktu siang*, kerana sensor *sentiasa “nampak” gelap*. Hanya [X] peratus yang meramal betul. Yang memilih *“padam”* itulah *salah faham yang saya cari*. Dalam kelas biasa, *saya takkan nampak*.
+Mari kita uji! Lampu *MENYALA walaupun waktu siang*, sebab sensor yang ditutup tadi *sentiasa kesan gelap*. Cuma [X] peratus teka tepat. Yang pilih *“padam”* itulah *salah faham yang saya nak kesan*. Dalam kelas biasa, *saya takkan nampak* silap ini.
 
 # Impak dan penutup
 ## Privasi, kos, perluasan | 2:10
 > Kekal pada skrin keputusan.
-ZAP! Lab *tidak menyimpan sebarang data murid*. Murid hanya guna *kod bilik dan nama samaran*. Kosnya *hampir sifar*, dan ia guna *telefon yang murid sudah ada*. Setiap sesi menghasilkan *data kelas tanpa nama* untuk *memantau TP*. Senario juga boleh ditambah untuk *Sains, RBT dan Geografi*, iaitu mana-mana sistem yang murid perlu faham.
+ZAP! Lab *tak simpan sebarang data peribadi* — murid cuma guna *kod bilik dan nama samaran*. Kosnya *hampir sifar* pada *telefon sedia ada*, dan setiap sesi terus hasilkan *data kelas tanpa nama* untuk *rekod PBD*. Senario modular ini juga sedia diperluas ke subjek *Sains, RBT dan Geografi*.
 
 ## Ayat penutup | 2:40
-> Pandang penonton, bukan skrin.
-Ini antara *lebih 20 sistem digital* yang kami bangunkan di SMK Badin, tetapi yang ini *lahir terus dari bilik darjah*. Kita *tak boleh lihat isyarat elektrik*. Tetapi dengan ZAP! Lab, kita boleh *lihat pemikiran murid*. *Badin Hebat, Badin Fly High!* Terima kasih.
+> Pandang barisan penilai, bukan skrin.
+Ini satu daripada *lebih 20 sistem digital* kami di SMK Badin, yang *lahir terus daripada masalah bilik darjah*. Kita memang *tak nampak isyarat elektrik*. Tapi dengan ZAP! Lab, kita dapat *nampak cara murid berfikir*. *Badin Hebat, Badin Fly High!* Terima kasih.
 `};
 
 const NS = 'zap-pentas:';
@@ -647,7 +671,7 @@ const P = {};
 P.penuh = parse(texts.penuh); P.ringkas = parse(texts.ringkas);
 let mast = LS.get('kuasa', {});
 let runs = LS.get('raptai', []);
-let ui = Object.assign({sz: 1, mode: 'kunci'}, LS.get('ui', {}));
+let ui = Object.assign({sz: 1, mode: 'kunci', calm: false}, LS.get('ui', {}));
 const freshSt = () => ({ver, i: 0, begun: false, run: false, start: 0, acc: 0, log: {}, kad: [], done: false});
 let st = LS.get('pentas', null); if (!st || st.ver !== ver) st = freshSt();
 const saveSt = () => LS.set('pentas', st);
@@ -664,19 +688,28 @@ function rateBeat(b, r) {
 }
 let tt; const toast = m => { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), 2800); };
 const plain = b => b.toks.map(t => t.k === 'sp' ? ' ' : t.k === 'br' ? '' : t.s).join('').replace(/\s+/g, ' ').trim();
+const brSay = s => {
+  const v = s.trim().toLowerCase();
+  if (v === 'x') return 'sekian';
+  if (v.includes('kod')) return 'empat digit';
+  if (v.includes('nama')) return 'pemenang kita';
+  if (v.includes('baca dari skrin')) return 'seperti pada skrin';
+  return '';
+};
+const speakText = b => b.toks.map(t => t.k === 'sp' ? ' ' : t.k === 'br' ? brSay(t.s) : t.s).join('').replace(/\s+/g, ' ').trim();
 const lastWords = (b, n) => { const w = plain(b).split(' '); return (w.length > n ? '…' : '') + w.slice(-n).join(' '); };
 const diffTxt = d => d > 0 ? `<span class="late">+${fmt(d)}</span>` : d < 0 ? `−${fmt(-d)}` : '0:00';
 function runTable(r) {
   const rows = r.secs.map(s => `<tr><td>${esc(s.n)}</td><td>${fmt(s.t)}</td><td>${s.a == null ? '–' : fmt(s.a)}</td><td>${s.a == null ? '–' : diffTxt(s.a - s.t)}</td></tr>`).join('');
   return `<p class="tot">${fmt(r.tot)} <span class="mute" style="font-size:.5em">daripada sasaran ${fmt(r.dur)} (${diffTxt(r.tot - r.dur)})</span></p>
-  <table class="rt"><thead><tr><th>Bahagian bermula</th><th>Sasaran</th><th>Sebenar</th><th>Beza</th></tr></thead><tbody>${rows}</tbody></table>`;
+  <table class="rt"><thead><tr><th>Bahagian</th><th>Sasaran</th><th>Sebenar</th><th>Beza</th></tr></thead><tbody>${rows}</tbody></table>`;
 }
 
 /* ---------- Peta ---------- */
 function renderPeta() {
   const S = P[ver], B = S.beats;
   $('#pTitle').textContent = S.title || 'Skrip pitching';
-  $('#pLead').textContent = `${B.length} babak dalam ${S.secs.length} bahagian, sasaran ${fmt(S.dur)}. Hafal rangka dahulu, kemudian isi setiap babak sehingga boleh disebut tanpa melihat.`;
+  $('#pLead').textContent = `${B.length} babak dalam ${S.secs.length} bahagian, sasaran ${fmt(S.dur)}. Hafal rangka dahulu, kemudian kuasai setiap babak sehingga lancar disebut tanpa melihat skrin.`;
   const nM = B.filter(b => mget(b).ok).length;
   $('#pMast').textContent = `${nM}/${B.length}`;
   $('#pMastBar').style.width = (B.length ? nM / B.length * 100 : 0) + '%';
@@ -688,7 +721,7 @@ function renderPeta() {
   const step = S.dur > 300 ? 60 : 30; let tk = '';
   for (let t = 0; t <= S.dur; t += step) tk += `<span style="left:${t / S.dur * 100}%;${t === 0 ? 'transform:none' : t + step > S.dur ? 'transform:translateX(-100%)' : ''}">${fmt(t)}</span>`;
   h += `<div class="tl-ticks">${tk}</div>`;
-  if (S.cards.length) h += `<div class="tl-kad">${S.cards.map(k => `<span style="left:${k / S.dur * 100}%">kad ${Math.round((S.dur - k) / 60)}</span>`).join('')}</div>`;
+  if (S.cards.length) h += `<div class="tl-kad">${S.cards.map(k => `<span style="left:${k / S.dur * 100}%">Kad ${Math.round((S.dur - k) / 60)} min</span>`).join('')}</div>`;
   $('#tl').innerHTML = h;
   let bl = '';
   S.secs.forEach(s => {
@@ -705,7 +738,7 @@ function renderPeta() {
   const r = runs.find(x => x.ver === ver);
   $('#runCard').innerHTML = r
     ? `<p class="mute">${esc(new Date(r.d).toLocaleString('ms-MY', {weekday: 'long', hour: '2-digit', minute: '2-digit'}))}</p>${runTable(r)}`
-    : `<p class="mute">Belum ada raptai untuk versi ini. Buka Mod Pentas dan tekan Mula; masa setiap bahagian akan direkod di sini.</p>`;
+    : `<p class="mute">Belum ada raptai untuk versi ini. Buka Mod Pentas dan tekan Mula; masa setiap bahagian akan direkodkan di sini.</p>`;
 }
 $('#beatList').addEventListener('click', e => {
   const li = e.target.closest('.b'); if (!li) return;
@@ -751,16 +784,18 @@ function renderLatih() {
   if (!B.length) return;
   const i = L.q[L.pos], b = B[i], m = mget(b), lvl = m.l;
   $('#lPos').textContent = `${L.pos + 1} / ${L.q.length}`;
+  $('#lPrevB').disabled = L.pos <= 0;
+  $('#lNextB').disabled = L.q.length <= 1;
   $('#lSecName').textContent = S.secs[b.sec].name;
   $('#lTime').textContent = (b.est ? 'anggaran ' : 'sasaran ') + fmt(b.t);
-  $('#lPrev').textContent = i > 0 ? `Sebelum ini: ${lastWords(B[i - 1], 9)}` : 'Babak pertama. Mulakan dengan suara yang yakin.';
+  $('#lPrev').textContent = i > 0 ? `Sebelum ini: ${lastWords(B[i - 1], 9)}` : 'Babak pertama. Mulakan dengan suara yang tenang dan yakin.';
   $('#lCue').textContent = b.cue;
   $('#lAct').innerHTML = b.act.map(a => `<span class="act"><b>Laptop</b>${esc(a)}</span>`).join('');
   $$('#lLvl button').forEach(x => x.classList.toggle('on', +x.dataset.l === lvl));
   $('#lTxt').innerHTML = renderTxt(b, lvl);
   $('#lTxt').classList.toggle('show', L.show);
   $('#lShow').disabled = lvl === 1; $('#lShow').style.opacity = lvl === 1 ? .4 : 1;
-  $('#lShow').textContent = L.show ? 'Sorok semula' : 'Dedah semua';
+  $('#lShow').textContent = L.show ? 'Sorok semula' : 'Tunjuk teks penuh';
 }
 function latNav(d) {
   stopSay(); L.show = false;
@@ -773,9 +808,11 @@ function latNav(d) {
   renderLatih();
 }
 function doRate(r) { const B = P[ver].beats; if (!B.length) return; rateBeat(B[L.q[L.pos]], r); latNav(1); }
-function toggleShow() { L.show = !L.show; $('#lTxt').classList.toggle('show', L.show); $('#lShow').textContent = L.show ? 'Sorok semula' : 'Dedah semua'; }
+function toggleShow() { L.show = !L.show; $('#lTxt').classList.toggle('show', L.show); $('#lShow').textContent = L.show ? 'Sorok semula' : 'Tunjuk teks penuh'; }
 $('#lTxt').addEventListener('click', e => { const w = e.target.closest('.wd'); if (w) w.classList.toggle('on'); });
 $('#lShow').addEventListener('click', toggleShow);
+$('#lPrevB').addEventListener('click', () => latNav(-1));
+$('#lNextB').addEventListener('click', () => latNav(1));
 $('#lRate').addEventListener('click', e => { const b = e.target.closest('[data-r]'); if (b) doRate(+b.dataset.r); });
 $('#lSec').addEventListener('change', e => { L.sec = e.target.value; buildQ(); L.show = false; renderLatih(); });
 $('#lWeak').addEventListener('change', e => { L.weak = e.target.checked; buildQ(); L.show = false; renderLatih(); });
@@ -787,7 +824,8 @@ $('#lLvl').addEventListener('click', e => {
 
 /* ---------- suara ---------- */
 let tts = null, talking = false;
-const sayBtn = () => { $('#lSay').textContent = talking ? 'Henti suara' : 'Dengar perlahan'; };
+const sayBtn = () => { $('#lSay').textContent = talking ? 'Henti suara' : 'Dengar sebutan'; };
+try { if ('speechSynthesis' in window) { speechSynthesis.getVoices(); speechSynthesis.addEventListener && speechSynthesis.addEventListener('voiceschanged', () => speechSynthesis.getVoices()); } } catch (e) {}
 (async () => {
   try {
     if (window.claude && typeof window.claude.use === 'function') {
@@ -796,7 +834,12 @@ const sayBtn = () => { $('#lSay').textContent = talking ? 'Henti suara' : 'Denga
     }
   } catch (e) { tts = null; }
 })();
-const msVoice = () => { try { return speechSynthesis.getVoices().find(v => /^ms/i.test(v.lang)); } catch (e) { return null; } };
+const msVoice = () => {
+  try {
+    const vs = speechSynthesis.getVoices();
+    return vs.find(v => /^ms/i.test(v.lang)) || vs.find(v => /^id/i.test(v.lang)) || null;
+  } catch (e) { return null; }
+};
 function stopSay() { try { speechSynthesis.cancel(); } catch (e) {} try { tts && tts.stop(); } catch (e) {} talking = false; sayBtn(); }
 function say(text) {
   if (talking) { stopSay(); return; }
@@ -805,7 +848,7 @@ function say(text) {
     try {
       speechSynthesis.cancel();
       const u = new SpeechSynthesisUtterance(text);
-      if (v) u.voice = v; u.lang = v ? v.lang : 'ms-MY'; u.rate = 0.8;
+      if (v) u.voice = v; u.lang = v ? v.lang : 'ms-MY'; u.rate = 0.85;
       u.onend = u.onerror = () => { talking = false; sayBtn(); };
       talking = true; sayBtn(); speechSynthesis.speak(u);
     } catch (e) { talking = false; sayBtn(); toast('Suara tidak tersedia pada peranti ini'); }
@@ -814,35 +857,51 @@ function say(text) {
   if (tts) { talking = true; sayBtn(); tts.speak(text, {language: 'ms', rate: 0.85}).catch(() => {}).finally(() => { talking = false; sayBtn(); }); return; }
   toast('Suara tidak tersedia pada peranti ini');
 }
-$('#lSay').addEventListener('click', () => { const b = P[ver].beats[L.q[L.pos]]; if (b) say(plain(b)); });
+$('#lSay').addEventListener('click', () => { const b = P[ver].beats[L.q[L.pos]]; if (b) say(speakText(b)); });
 
 /* ---------- Pentas ---------- */
 const sm = $('#sMain');
 const rescueOf = () => P[ver].rescue.length ? P[ver].rescue : P.penuh.rescue;
-function firstWords(b, n) {
+function firstWords(toks, n) {
   let s = '', c = 0;
-  for (const t of b.toks) {
-    if (t.k === 'br') break;
-    if (t.k === 'sp') { if (s) s += ' '; continue; }
+  for (const t of toks) {
+    if (t.k === 'br') continue;
+    if (t.k === 'sp') { if (s && !s.endsWith(' ')) s += ' '; continue; }
     if (t.k === 'kw') { const ws = t.s.split(/\s+/).slice(0, n - c); s += ws.join(' '); c += ws.length; }
     else { s += t.s; if (/[\p{L}\p{N}]/u.test(t.s)) c++; }
     if (c >= n) break;
   }
-  return s.trim().replace(/[,.:;!?]+$/, '');
+  return s.trim().replace(/[,.:;!?—–\-]+$/, '');
+}
+function leadInfo(b) {
+  const s0 = b.sents[0]; if (!s0) return {txt: '', skip0: false};
+  const s0HasBr = s0.some(t => t.k === 'br');
+  const s0Words = countW(s0);
+  if (!s0HasBr && s0Words <= 6 && b.sents.length > 1) {
+    const full0 = s0.map(t => t.k === 'sp' ? ' ' : t.s).join('').replace(/\s+/g, ' ').trim();
+    return {txt: full0, skip0: true};
+  }
+  const pre = [];
+  for (const t of s0) { if (t.k === 'kw' || t.k === 'br') break; pre.push(t); }
+  const preWords = countW(pre);
+  if (preWords >= 3) return {txt: firstWords(pre, Math.min(6, preWords)) + '…', skip0: false};
+  return {txt: firstWords(s0, 5) + (s0Words > 5 ? '…' : ''), skip0: false};
 }
 function stageKunci(b) {
-  const lines = b.sents.map((s, j) => {
+  const {txt: lead, skip0} = leadInfo(b);
+  const sents = skip0 ? b.sents.slice(1) : b.sents;
+  const lines = sents.map((s, j) => {
     const parts = [];
     s.forEach(t => { if (t.k === 'kw') parts.push(`<b>${esc(t.s)}</b>`); else if (t.k === 'br') parts.push(`<span class="br">[${esc(t.s)}]</span>`); });
     if (parts.length) return `<li>${parts.join('<i> · </i>')}</li>`;
     const w = s.filter(t => t.k === 'w').map(t => t.s);
-    if (j === 0) return `<li>${esc(w.join(' '))}</li>`;
-    return `<li class="x">${esc(w.length <= 4 ? w.join(' ') : w.slice(0, 3).join(' ') + '…')}</li>`;
+    if (j === 0 && !lead) return `<li>${esc(w.join(' '))}</li>`;
+    return `<li class="x">${esc(w.length <= 5 ? w.join(' ') : w.slice(0, 4).join(' ') + '…')}</li>`;
   }).join('');
-  const lead = b.sents[0] && b.sents[0].some(t => t.k === 'kw') ? firstWords(b, 6) : '';
-  return (lead ? `<p class="st-start">${esc(lead)}…</p>` : '') + `<ul class="st-lines">${lines}</ul>`;
+  return (lead ? `<div class="st-start"><small>Mula ayat</small>“${esc(lead)}”</div>` : '') + `<ul class="st-lines">${lines}</ul>`;
 }
-const stageFull = b => `<div class="st-full">${b.toks.map(t => t.k === 'sp' ? ' ' : t.k === 'br' ? `<span class="br">[${esc(t.s)}]</span>` : t.k === 'kw' ? `<b class="kw">${esc(t.s)}</b>` : esc(t.s)).join('')}</div>`;
+const renderSent = s => s.map(t => t.k === 'sp' ? ' ' : t.k === 'br' ? `<span class="br">[${esc(t.s)}]</span>` : t.k === 'kw' ? `<b class="kw">${esc(t.s)}</b>` : esc(t.s)).join('').replace(/\s+/g, ' ').trim();
+const stageFull = b => `<div class="st-full">${b.sents.map(s => `<p>${renderSent(s)}</p>`).join('')}</div>`;
 function renderStage() {
   const S = P[ver], B = S.beats; if (!B.length) return;
   st.i = Math.min(Math.max(0, st.i), B.length - 1);
@@ -853,8 +912,15 @@ function renderStage() {
   $('#sAct').innerHTML = b.act.map(a => `<span class="sa"><b>Laptop</b>${esc(a)}</span>`).join('');
   $('#sCue').textContent = b.cue;
   $('#sBody').innerHTML = (rv || ui.mode === 'penuh' ? stageFull(b) : stageKunci(b))
-    + (rv ? `<div class="st-resc"><b>Ayat penyelamat:</b> ${rescueOf().map(esc).join(' · ')}</div>` : '');
+    + (rv ? `<div class="st-resc"><b>Ayat penyelamat (jambatan masa):</b>${rescueOf().map(r => `<span>“${esc(r)}”</span>`).join('')}</div>` : '');
   $('#sNext').textContent = nb ? nb.cue : 'Tamat, kemudian soal jawab';
+  $('#sPrev').disabled = st.i <= 0;
+  const revBtn = $('#sRev');
+  revBtn.classList.toggle('on', rv);
+  revBtn.textContent = ui.mode === 'penuh'
+    ? (rv ? 'Tutup penyelamat' : 'Ayat penyelamat')
+    : (rv ? 'Kembali ke kata kunci' : 'Tunjuk ayat penuh');
+  $('#sAdv').textContent = nb ? 'Seterusnya ›' : (st.begun ? 'Tamat & rekod ✓' : 'Babak akhir');
   $('#sProg').innerHTML = B.map((x, j) => `<i class="${j < st.i ? 'done' : j === st.i ? 'cur' : ''}" style="--w:${Math.max(3, x.end - x.t)}"></i>`).join('');
   $$('#sModes button').forEach(x => x.classList.toggle('on', x.dataset.m === ui.mode));
   $('#pbSwap').textContent = ver === 'penuh' ? 'Tukar ke versi 3 minit' : 'Tukar ke versi 10 minit';
@@ -865,14 +931,22 @@ function tick() {
   if (document.body.dataset.view !== 'pentas') return;
   const S = P[ver], b = S.beats[st.i]; if (!b) return;
   const e = el(), left = S.dur - e;
-  $('#sClock').textContent = fmt(e);
-  $('#sLeft').textContent = left >= 0 ? `baki ${fmt(left)} daripada ${fmt(S.dur)}` : `terlebih ${fmt(-left)}`;
+  const cBtn = $('#sClk');
+  cBtn.classList.toggle('calm', !!ui.calm);
+  if (ui.calm && st.begun && left > 60) {
+    $('#sClock').textContent = `${Math.ceil(left / 60)} min`;
+    $('#sLeft').textContent = 'baki masa (jam tenang)';
+  } else {
+    $('#sClock').textContent = fmt(e);
+    $('#sLeft').textContent = left >= 0 ? `baki ${fmt(left)} daripada ${fmt(S.dur)}` : `terlebih ${fmt(-left)}`;
+  }
   const pc = $('#sPace');
   if (!st.begun) { pc.className = 'pace'; pc.textContent = 'Jam belum mula'; }
   else if (!st.run) { pc.className = 'pace'; pc.textContent = 'Dijeda'; }
-  else if (e < b.t - 15) { pc.className = 'pace ahead'; pc.textContent = `Awal ${fmt(b.t - e)} · perlahan sikit`; }
-  else if (e > b.end + 15) { pc.className = 'pace late'; pc.textContent = `Lewat ${fmt(e - b.end)} · cepatkan`; }
-  else { pc.className = 'pace'; pc.textContent = 'Tepat masa'; }
+  else if (e < b.t - 25) { pc.className = 'pace ahead'; pc.textContent = 'Awal · santai sedikit'; }
+  else if (e > b.end + 60 || left < 0) { pc.className = 'pace late'; pc.textContent = 'Perlu ringkaskan'; }
+  else if (e > b.end + 30) { pc.className = 'pace warn'; pc.textContent = 'Laju sedikit'; }
+  else { pc.className = 'pace ok'; pc.textContent = 'Rentak baik'; }
   $('#sPause').textContent = st.run ? 'Jeda' : 'Sambung';
   if (st.run) {
     const hit = S.cards.filter(k => e >= k && !st.kad.includes(k));
@@ -880,17 +954,18 @@ function tick() {
       st.kad.push(...hit); saveSt();
       const r = S.dur - Math.max(...hit);
       toast(r % 60 ? `Baki ${fmt(r)}` : `Baki ${r / 60} minit`);
-      const c = $('#sClk'); c.classList.remove('flash'); void c.offsetWidth; c.classList.add('flash');
+      cBtn.classList.remove('flash'); void cBtn.offsetWidth; cBtn.classList.add('flash');
     }
   }
 }
 function go(i) {
   const B = P[ver].beats;
-  if (i >= B.length) { if (st.begun) endRun(); else toast('Babak terakhir'); return; }
+  if (i >= B.length) { if (st.begun) endRun(); else toast('Sudah pada babak terakhir'); return; }
   st.i = Math.max(0, i);
   if (st.begun && st.log[st.i] == null) st.log[st.i] = Math.round(el());
   sm.classList.remove('rv'); saveSt(); renderStage(); sm.scrollTop = 0;
 }
+function toggleStageRev() { sm.classList.toggle('rv'); renderStage(); }
 function begin() {
   stopCalm($('#calmB'));
   st = freshSt(); st.begun = true; st.run = true; st.start = Date.now(); st.log = {0: 0}; saveSt();
@@ -924,10 +999,14 @@ sm.addEventListener('pointerup', e => {
   const dx = e.clientX - px, dy = e.clientY - py; px = null;
   if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy)) { go(st.i + (dx < 0 ? 1 : -1)); return; }
   if (Math.abs(dx) > 14 || Math.abs(dy) > 14) return;
-  const r = sm.getBoundingClientRect(), f = (e.clientX - r.left) / r.width;
-  if (f < 0.28) go(st.i - 1);
-  else if (f > 0.58) go(st.i + 1);
-  else { sm.classList.toggle('rv'); renderStage(); }
+  toggleStageRev();
+});
+$('#sPrev').addEventListener('click', () => go(st.i - 1));
+$('#sRev').addEventListener('click', toggleStageRev);
+$('#sAdv').addEventListener('click', () => go(st.i + 1));
+$('#sClk').addEventListener('click', () => {
+  ui.calm = !ui.calm; LS.set('ui', ui); tick();
+  toast(ui.calm ? 'Jam tenang aktif: detik saat disembunyikan' : 'Jam penuh diaktifkan');
 });
 $('#sMinus').addEventListener('click', () => { ui.sz = Math.max(0.75, +(ui.sz - 0.1).toFixed(2)); LS.set('ui', ui); renderStage(); });
 $('#sPlus').addEventListener('click', () => { ui.sz = Math.min(1.7, +(ui.sz + 0.1).toFixed(2)); LS.set('ui', ui); renderStage(); });
@@ -968,7 +1047,7 @@ $('#sFull').addEventListener('click', () => {
 let wl = null;
 function wlTxt() {
   const t = $('#wlTxt'); if (!t) return;
-  t.textContent = wl ? 'Skrin iPad akan kekal hidup selagi mod ini dibuka.' : 'Penting: Tetapan → Paparan & Kecerahan → Auto-Kunci → Jangan, supaya skrin tidak gelap di tengah pitching.';
+  t.textContent = wl ? 'Skrin iPad akan kekal hidup selagi mod ini dibuka.' : 'Penting: Tetapan → Paparan & Kecerahan → Auto-Kunci → Jangan, supaya skrin tidak terpadam semasa membentang.';
 }
 async function lockOn() {
   try { if (navigator.wakeLock && !wl) { wl = await navigator.wakeLock.request('screen'); wl.addEventListener('release', () => { wl = null; wlTxt(); }); } } catch (e) { wl = null; }
@@ -996,8 +1075,9 @@ $('#calmB').addEventListener('click', e => calm(e.currentTarget));
 /* ---------- Edit ---------- */
 const eMsg = m => { $('#eMsg').textContent = m; };
 function edStats() {
-  const p = parse($('#eTxt').value), noKw = p.beats.filter(b => !b.toks.some(t => t.k === 'kw')).map(b => b.cue);
-  eMsg(`${p.beats.length} babak, ${p.secs.length} bahagian, ${p.qa.length} soalan S&J, ${p.planb.length} baris Pelan B.` + (noKw.length ? ` Belum ada kata kunci: ${noKw.join(', ')}.` : ''));
+  const val = $('#eTxt').value, p = parse(val), noKw = p.beats.filter(b => !b.toks.some(t => t.k === 'kw')).map(b => b.cue);
+  const custom = val.trim() !== DEF[ver].trim() ? ' (Versi suntingan tersimpan — tekan Pulih skrip asal jika mahu skrip asal terkini.)' : '';
+  eMsg(`${p.beats.length} babak, ${p.secs.length} bahagian, ${p.qa.length} soalan S&J, ${p.planb.length} baris Pelan B.` + (noKw.length ? ` Belum ada kata kunci: ${noKw.join(', ')}.` : '') + custom);
 }
 function renderEdit() { $('#eVer').textContent = ver === 'penuh' ? '10 minit' : '3 minit'; $('#eTxt').value = texts[ver]; edStats(); }
 let edT; $('#eTxt').addEventListener('input', () => { clearTimeout(edT); edT = setTimeout(edStats, 400); });
