@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Skrip Pentas ZAP! Lab</title>
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-title" content="Skrip Pentas">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0c0a09">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap">
@@ -73,7 +77,9 @@ body[data-view=pentas] .top{display:none}
 .tl-sl{grid-row:1;font:800 14px/1.2 Archivo,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-left:2px;border-left:2px solid var(--ink)}
 .tl-b{grid-row:2;border-radius:6px;border:1px solid color-mix(in srgb,var(--zap) 55%,transparent);background:color-mix(in srgb,var(--zap) var(--p),var(--bg));display:flex;align-items:flex-end;justify-content:center;padding:0 0 6px;font:800 13px Archivo,sans-serif;color:var(--ink);overflow:hidden}
 .tl-b[data-f="4"],.tl-b[data-f="3"]{color:var(--on)}
-.tl-kl{position:absolute;top:0;bottom:0;border-left:2px dashed var(--volt);pointer-events:none}
+.tl-b{container-type:inline-size}
+@container (max-width:24px){.tl-b span{visibility:hidden}}
+.tl-kl{position:absolute;top:26px;bottom:0;border-left:2px dashed var(--volt);pointer-events:none}
 .tl-ticks,.tl-kad{position:relative;height:22px;margin-top:8px}
 .tl-ticks span,.tl-kad span{position:absolute;transform:translateX(-50%);font-size:13px;color:var(--mute);white-space:nowrap;font-variant-numeric:tabular-nums}
 .tl-kad span{color:var(--volt);font-weight:700}
@@ -173,13 +179,14 @@ select{min-height:44px;border-radius:10px;border:1px solid var(--line);backgroun
 .wd.on .m,.show .m{color:inherit;border-bottom-color:transparent}
 .wd.on .kwm,.show .kwm{color:var(--zap);font-weight:700}
 .f{font-weight:700}
-.tools{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
-.rate{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
-.rate button{min-height:66px;border-radius:14px;border:1px solid var(--line);background:var(--soft);font:800 19px/1.15 Archivo,sans-serif;display:grid;place-items:center;align-content:center}
+.dockw{position:sticky;bottom:0;z-index:4;background:var(--bg);border-top:1px solid var(--line);padding:10px max(4vw,16px) max(10px,env(safe-area-inset-bottom))}
+.dock{max-width:1000px;margin:0 auto;display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:10px;align-items:stretch}
+.dock .btn{min-height:60px}
+.rate{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.rate button{min-height:60px;border-radius:14px;border:1px solid var(--line);background:var(--soft);font:800 19px/1.15 Archivo,sans-serif;display:grid;place-items:center;align-content:center}
 .rate small{font:400 13px "Atkinson Hyperlegible",sans-serif;color:var(--mute)}
-.rate [data-r="2"]{background:var(--zap);color:var(--on);border-color:var(--zap)}
-.rate [data-r="2"] small{color:inherit}
-.nav2{display:flex;justify-content:space-between;gap:10px;margin-top:12px}
+.rate button:active{background:var(--line)}
+@media(max-width:640px){.dock{grid-template-columns:1fr 1fr}.dock .rate{grid-column:1/-1}}
 .hint{color:var(--mute);font-size:15px;margin:16px 0 0}
 </style>
 <main id="v-latih" class="view">
@@ -196,19 +203,20 @@ select{min-height:44px;border-radius:10px;border:1px solid var(--line);backgroun
       <div id="lAct"></div>
       <div class="seg lv" role="group" aria-label="Tahap bantuan" id="lLvl"><button data-l="1">Teks penuh</button><button data-l="2">Huruf awal</button><button data-l="3">Kata kunci</button><button data-l="4">Kosong</button></div>
       <div class="txt" id="lTxt"></div>
-      <div class="tools"><button class="btn" id="lShow">Dedah semua</button><button class="btn" id="lSay">Dengar perlahan</button></div>
     </article>
-    <div class="rate" id="lRate"><button data-r="0">Lupa<small>tahap turun</small></button><button data-r="1">Tersangkut<small>tahap kekal</small></button><button data-r="2">Lancar<small>tahap naik</small></button></div>
-    <div class="nav2"><button class="btn" id="lBack">‹ Sebelum</button><button class="btn" id="lFwd">Seterusnya ›</button></div>
-    <p class="hint">Sebut babak ini dengan kuat dahulu, kemudian dedah untuk semak dan nilai diri dengan jujur. Ketik mana-mana perkataan bergaris untuk intai satu perkataan sahaja. Papan kekunci: Space dedah, 1 Lupa, 2 Tersangkut, 3 Lancar.</p>
+    <p class="hint">Sebut babak ini dengan kuat dahulu, kemudian dedah untuk semak dan nilai diri dengan jujur. Ketik mana-mana perkataan bergaris untuk intai satu perkataan sahaja. Papan kekunci: Space dedah, 1 Lupa, 2 Tersangkut, 3 Lancar, anak panah untuk pindah babak.</p>
   </section>
+  <div class="dockw"><div class="dock">
+    <button class="btn" id="lShow">Dedah semua</button><button class="btn" id="lSay">Dengar perlahan</button>
+    <div class="rate" id="lRate"><button data-r="0">Lupa<small>1 · tahap turun</small></button><button data-r="1">Tersangkut<small>2 · tahap kekal</small></button><button data-r="2">Lancar<small>3 · tahap naik</small></button></div>
+  </div></div>
 </main>
 
 <style>
 #v-pentas{position:fixed;inset:0;z-index:10;background:#0c0a09;color:#f6f1ea;grid-template-rows:auto minmax(0,1fr) auto;padding:max(12px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left));--s:1;-webkit-user-select:none;user-select:none}
 body[data-view=pentas] #v-pentas{display:grid}
 body[data-view=pentas]{overflow:hidden}
-#v-pentas::before,#v-pentas::after{position:fixed;top:50%;transform:translateY(-50%);font:800 60px Archivo,sans-serif;color:#2a2420;pointer-events:none}
+#v-pentas::before,#v-pentas::after{position:fixed;top:50%;transform:translateY(-50%);font:800 60px Archivo,sans-serif;color:#4a403a;pointer-events:none}
 #v-pentas::before{content:"‹";left:6px}
 #v-pentas::after{content:"›";right:6px}
 .st-top{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px;align-items:center;padding-bottom:10px;border-bottom:1px solid #2a2420}
@@ -224,6 +232,9 @@ body[data-view=pentas]{overflow:hidden}
 .pace.ahead{background:#0e2a3b;color:#86d4ff}
 .pace.late{background:#ff6a33;color:#170c06}
 .st-tools{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px}
+.st-tools .seg{background:#1a1613;border-color:#3a322d}
+.st-tools .seg button{min-height:38px;min-width:0;border:0;background:none;color:#a89e95;border-radius:999px}
+.st-tools .seg .on{background:#f6f1ea;color:#170c06}
 .st-tools button{min-height:44px;min-width:44px;padding:0 12px;border-radius:10px;border:1px solid #3a322d;background:#1a1613;color:#f6f1ea;font:700 14px "Atkinson Hyperlegible",sans-serif}
 .st-main{position:relative;overflow:auto;padding:18px 34px;cursor:pointer;touch-action:pan-y}
 .sa{display:inline-flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;border:2px solid #ff6a33;background:#24120a;color:#ffd9c8;border-radius:12px;padding:7px 14px;font-size:calc(17px * var(--s));margin:0 8px 8px 0}
@@ -231,13 +242,14 @@ body[data-view=pentas]{overflow:hidden}
 .st-cue{font:800 calc(clamp(34px,5vw,58px) * var(--s))/1.05 Archivo,sans-serif;color:#ffd23f;margin:8px 0 16px;text-wrap:balance}
 .st-start{font-size:calc(25px * var(--s));font-style:italic;color:#d8cfc6;margin:0 0 14px}
 .st-lines{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.st-lines li b{color:#ff8a5c}
 .st-lines li{font-size:calc(27px * var(--s));line-height:1.3;padding-left:24px;position:relative}
 .st-lines li::before{content:"";position:absolute;left:0;top:.5em;width:10px;height:10px;border-radius:50%;background:#ff6a33}
 .st-lines li.x{color:#857b73}
 .st-lines i{color:#5c534c;font-style:normal}
 .st-lines .br,.st-full .br{color:#86d4ff}
 .st-full{font-size:calc(25px * var(--s));line-height:1.6}
-.st-full .kw{color:#ffd23f}
+.st-full .kw{color:#ff8a5c}
 .st-resc{margin-top:18px;border-top:1px dashed #3a322d;padding-top:12px;color:#c9bfb6;font-size:calc(18px * var(--s))}
 .st-resc b{color:#ff8a5c}
 .rv .st-cue::after{content:"  · teks penuh";font-size:.42em;color:#9d938a}
@@ -270,7 +282,7 @@ body[data-view=pentas]{overflow:hidden}
 .qa details{border-bottom:1px solid #3a322d;padding:12px 0}
 .qa summary{font:800 20px/1.25 Archivo,sans-serif;cursor:pointer;list-style-position:outside}
 .qa p{font-size:19px;margin:10px 0 0;color:#f6f1ea}
-.qa .kw{color:#ffd23f}
+.qa .kw{color:#ff8a5c}
 .ovp table.rt th,.ovp table.rt td{border-color:#3a322d}
 .ovp table.rt th{color:#a89e95}
 .ovp .late{color:#ff8a5c}
@@ -285,8 +297,8 @@ body[data-view=pentas]{overflow:hidden}
       <span class="pace" id="sPace">Belum mula</span>
       <div class="st-tools">
         <button id="sMinus" aria-label="Kecilkan teks">A−</button><button id="sPlus" aria-label="Besarkan teks">A+</button>
-        <button id="sMode">Teks penuh</button><button id="sPB">Pelan B</button><button id="sQA">S&amp;J</button>
-        <button id="sPause">Jeda</button><button id="sFull">Skrin penuh</button><button id="sExit">Keluar</button>
+        <span class="seg" id="sModes" role="group" aria-label="Paparan teks"><button data-m="kunci">Kata kunci</button><button data-m="penuh">Teks penuh</button></span><button id="sPB">Pelan B</button><button id="sQA">S&amp;J</button>
+        <button id="sPause">Jeda</button><button id="sFull">Skrin penuh</button>
       </div>
     </div>
   </div>
@@ -310,14 +322,14 @@ body[data-view=pentas]{overflow:hidden}
         <button class="ring" id="calmB" aria-label="Mula latihan pernafasan 60 saat"><span>Tenang</span></button>
         <div><p>Ketik bulatan untuk pernafasan 60 saat sementara menunggu giliran.</p><p class="wl" id="wlTxt"></p></div>
       </div>
-      <div class="ovr"><button class="big" id="sGo">Mula dan jalankan jam</button><button class="gh" id="sNoGo">Lihat dahulu tanpa jam</button></div>
+      <div class="ovr"><button class="big" id="sGo">Mula dan jalankan jam</button><button class="gh" id="sNoGo">Lihat dahulu tanpa jam</button><button class="gh" id="sExit2">Keluar</button></div>
     </div>
   </div>
   <div class="ov" id="ovPB" hidden>
     <div class="ovp">
       <h2>Pelan B</h2>
       <div class="pb" id="pbList"></div>
-      <div class="ovr"><button class="big" id="pbSwap">Tukar ke versi 3 minit</button><button class="gh" id="pbReset">Set semula jam</button><button class="gh" data-close>Tutup</button></div>
+      <div class="ovr"><button class="big" id="pbSwap">Tukar ke versi 3 minit</button><button class="gh" id="pbReset">Set semula jam</button><button class="gh" id="sExit">Keluar ke Peta</button><button class="gh" data-close>Tutup</button></div>
     </div>
   </div>
   <div class="ov" id="ovQA" hidden>
@@ -671,7 +683,7 @@ function renderPeta() {
   let h = `<div class="tl-wrap"><div class="tl-grid" style="grid-template-columns:${B.map(b => Math.max(3, b.end - b.t) + 'fr').join(' ')}">`;
   let c = 1;
   S.secs.forEach(s => { h += `<div class="tl-sl" style="grid-column:${c} / span ${s.beats.length}" title="${esc(s.name)}">${esc(s.name)}</div>`; c += s.beats.length; });
-  B.forEach((b, i) => { const f = fill(mget(b)); h += `<button class="tl-b" data-i="${i}" data-f="${f}" style="--p:${[8, 26, 48, 72, 100][f]}%" aria-label="Babak ${i + 1}: ${esc(b.cue)}">${i + 1}</button>`; });
+  B.forEach((b, i) => { const f = fill(mget(b)); h += `<button class="tl-b" data-i="${i}" data-f="${f}" style="--p:${[8, 26, 48, 72, 100][f]}%" aria-label="Babak ${i + 1}: ${esc(b.cue)}"><span>${i + 1}</span></button>`; });
   h += '</div>' + S.cards.map(k => `<i class="tl-kl" style="left:${k / S.dur * 100}%"></i>`).join('') + '</div>';
   const step = S.dur > 300 ? 60 : 30; let tk = '';
   for (let t = 0; t <= S.dur; t += step) tk += `<span style="left:${t / S.dur * 100}%;${t === 0 ? 'transform:none' : t + step > S.dur ? 'transform:translateX(-100%)' : ''}">${fmt(t)}</span>`;
@@ -747,7 +759,7 @@ function renderLatih() {
   $$('#lLvl button').forEach(x => x.classList.toggle('on', +x.dataset.l === lvl));
   $('#lTxt').innerHTML = renderTxt(b, lvl);
   $('#lTxt').classList.toggle('show', L.show);
-  $('#lShow').hidden = lvl === 1;
+  $('#lShow').disabled = lvl === 1; $('#lShow').style.opacity = lvl === 1 ? .4 : 1;
   $('#lShow').textContent = L.show ? 'Sorok semula' : 'Dedah semua';
 }
 function latNav(d) {
@@ -765,8 +777,6 @@ function toggleShow() { L.show = !L.show; $('#lTxt').classList.toggle('show', L.
 $('#lTxt').addEventListener('click', e => { const w = e.target.closest('.wd'); if (w) w.classList.toggle('on'); });
 $('#lShow').addEventListener('click', toggleShow);
 $('#lRate').addEventListener('click', e => { const b = e.target.closest('[data-r]'); if (b) doRate(+b.dataset.r); });
-$('#lBack').addEventListener('click', () => latNav(-1));
-$('#lFwd').addEventListener('click', () => latNav(1));
 $('#lSec').addEventListener('change', e => { L.sec = e.target.value; buildQ(); L.show = false; renderLatih(); });
 $('#lWeak').addEventListener('change', e => { L.weak = e.target.checked; buildQ(); L.show = false; renderLatih(); });
 $('#lLvl').addEventListener('click', e => {
@@ -821,11 +831,12 @@ function firstWords(b, n) {
   return s.trim().replace(/[,.:;!?]+$/, '');
 }
 function stageKunci(b) {
-  const lines = b.sents.map(s => {
+  const lines = b.sents.map((s, j) => {
     const parts = [];
     s.forEach(t => { if (t.k === 'kw') parts.push(`<b>${esc(t.s)}</b>`); else if (t.k === 'br') parts.push(`<span class="br">[${esc(t.s)}]</span>`); });
     if (parts.length) return `<li>${parts.join('<i> · </i>')}</li>`;
     const w = s.filter(t => t.k === 'w').map(t => t.s);
+    if (j === 0) return `<li>${esc(w.join(' '))}</li>`;
     return `<li class="x">${esc(w.length <= 4 ? w.join(' ') : w.slice(0, 3).join(' ') + '…')}</li>`;
   }).join('');
   const lead = b.sents[0] && b.sents[0].some(t => t.k === 'kw') ? firstWords(b, 6) : '';
@@ -845,7 +856,7 @@ function renderStage() {
     + (rv ? `<div class="st-resc"><b>Ayat penyelamat:</b> ${rescueOf().map(esc).join(' · ')}</div>` : '');
   $('#sNext').textContent = nb ? nb.cue : 'Tamat, kemudian soal jawab';
   $('#sProg').innerHTML = B.map((x, j) => `<i class="${j < st.i ? 'done' : j === st.i ? 'cur' : ''}" style="--w:${Math.max(3, x.end - x.t)}"></i>`).join('');
-  $('#sMode').textContent = ui.mode === 'kunci' ? 'Teks penuh' : 'Kata kunci';
+  $$('#sModes button').forEach(x => x.classList.toggle('on', x.dataset.m === ui.mode));
   $('#pbSwap').textContent = ver === 'penuh' ? 'Tukar ke versi 3 minit' : 'Tukar ke versi 10 minit';
   $('#sPause').hidden = !st.begun;
   tick();
@@ -920,9 +931,10 @@ sm.addEventListener('pointerup', e => {
 });
 $('#sMinus').addEventListener('click', () => { ui.sz = Math.max(0.75, +(ui.sz - 0.1).toFixed(2)); LS.set('ui', ui); renderStage(); });
 $('#sPlus').addEventListener('click', () => { ui.sz = Math.min(1.7, +(ui.sz + 0.1).toFixed(2)); LS.set('ui', ui); renderStage(); });
-$('#sMode').addEventListener('click', () => { ui.mode = ui.mode === 'kunci' ? 'penuh' : 'kunci'; LS.set('ui', ui); sm.classList.remove('rv'); renderStage(); });
+$('#sModes').addEventListener('click', e => { const x = e.target.closest('[data-m]'); if (!x) return; ui.mode = x.dataset.m; LS.set('ui', ui); sm.classList.remove('rv'); renderStage(); });
 $('#sPause').addEventListener('click', togglePause);
-$('#sExit').addEventListener('click', () => { location.hash = 'peta'; });
+$('#sExit').addEventListener('click', () => { $('#ovPB').hidden = true; location.hash = 'peta'; });
+$('#sExit2').addEventListener('click', () => { stopCalm($('#calmB')); location.hash = 'peta'; });
 $('#sGo').addEventListener('click', begin);
 $('#sNoGo').addEventListener('click', () => { stopCalm($('#calmB')); $('#ovStart').hidden = true; lockOn(); renderStage(); });
 $('#sPB').addEventListener('click', () => {
