@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Skrip Pentas ZAP! Lab</title>
+<title>Skrip Pentas</title>
 <link rel="apple-touch-icon" href="icon-180.png">
 <meta name="apple-mobile-web-app-title" content="Skrip Pentas">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -49,17 +49,20 @@ body[data-view=peta] #v-peta,body[data-view=latih] #v-latih,body[data-view=edit]
 .seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px;background:var(--soft)}
 .seg a,.seg button{border:0;background:none;min-height:38px;padding:0 14px;border-radius:999px;font-weight:700;font-size:15px;color:var(--mute);text-decoration:none;display:inline-flex;align-items:center}
 .seg .on{background:var(--ink);color:var(--bg)}
+.projsel select{min-height:42px;border:1px solid var(--line);border-radius:999px;background:var(--soft);color:var(--ink);font:700 15px Atkinson Hyperlegible,sans-serif;padding:0 14px;max-width:min(60vw,320px)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 body[data-view=pentas] .top{display:none}
 </style>
 <header class="top">
   <a class="brand" href="#peta" aria-label="Skrip Pentas, ke Peta">
     <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="var(--zap)"/><path d="M18.5 4 8 18h7l-2.5 10L24 13h-7l1.5-9z" fill="#ffd23f"/></svg>
-    <span><b>Skrip Pentas</b><small>ZAP! Lab · Pitch Perfect JPN Sabah, 7 Dis</small></span>
+    <span><b>Skrip Pentas</b><small id="brandSub">ZAP! Lab · Pitch Perfect JPN Sabah, 7 Dis</small></span>
   </a>
   <nav class="seg tabs" aria-label="Paparan">
     <a href="#peta" data-v="peta">Peta</a><a href="#latih" data-v="latih">Latih</a><a href="#pentas" data-v="pentas">Pentas</a><a href="#edit" data-v="edit">Edit skrip</a>
   </nav>
-  <div class="seg" role="group" aria-label="Versi skrip"><button data-ver="penuh">10 minit</button><button data-ver="ringkas">3 minit</button></div>
+  <label class="projsel"><span class="sr">Pembentangan</span><select id="projSel" aria-label="Pilih pembentangan"></select></label>
+  <div class="seg" role="group" aria-label="Versi skrip"><button data-ver="penuh" data-lab="s">10 minit</button><button data-ver="ringkas" data-lab="s">3 minit</button></div>
 </header>
 
 <style>
@@ -132,7 +135,7 @@ table.rt{width:100%;border-collapse:collapse;font-size:15px}
   </section>
   <section class="band tlw" aria-label="Garis masa pitching">
     <div id="tl"></div>
-    <p class="tl-note">Setiap petak ialah satu babak mengikut skala masa sebenar. Warna oren semakin pekat apabila babak semakin dikuasai. Garis kuning menandakan kad amaran masa Cikgu Debbie.</p>
+    <p class="tl-note">Setiap petak ialah satu babak mengikut skala masa sebenar. Warna oren semakin pekat apabila babak semakin dikuasai. <span id="kadNote">Garis kuning menandakan kad amaran masa Cikgu Debbie.</span></p>
   </section>
   <section class="band pg">
     <div id="blWrap">
@@ -142,8 +145,8 @@ table.rt{width:100%;border-collapse:collapse;font-size:15px}
     <aside class="side">
       <div class="panel"><h3>Raptai terakhir</h3><div id="runCard"></div></div>
       <div class="panel">
-        <h3>Pelan hafalan hingga Isnin</h3>
-        <ol class="steps">
+        <h3 id="planH">Pelan hafalan hingga Isnin</h3>
+        <ol class="steps" id="planL">
           <li><b>Malam ini:</b> buka <b>Latih</b> dan lalui semua babak pada <b>Teks penuh</b> sambil sebut dengan kuat. Tekan <b>Lancar</b> apabila tidak tersangkut; tahap babak akan naik sendiri.</li>
           <li>Ulang dengan pilihan <b>Utamakan yang lemah</b> sehingga setiap babak mencapai tahap <b>Kosong</b> dan kekal <b>Lancar</b>.</li>
           <li><b>Isnin pagi:</b> tandakan <b>Uji ingatan rangka</b> di sebelah, sebut susunan babak tanpa melihat, kemudian buat raptai penuh dalam <b>Mod Pentas</b> bersama jam.</li>
@@ -339,7 +342,7 @@ body[data-view=pentas]{overflow:hidden}
   <div class="ov" id="ovStart">
     <div class="ovp">
       <h2>Sedia untuk naik ke pentas</h2>
-      <div class="seg" role="group" aria-label="Versi skrip"><button data-ver="penuh">Pitching 10 minit</button><button data-ver="ringkas">Versi ringkas 3 minit</button></div>
+      <div class="seg" role="group" aria-label="Versi skrip"><button data-ver="penuh" data-lab="l">Pitching 10 minit</button><button data-ver="ringkas" data-lab="l">Versi ringkas 3 minit</button></div>
       <div class="zones" aria-hidden="true"><span><b>‹ Undur</b><br>butang kiri / leret kanan</span><span><b>Tunjuk ayat penuh</b><br>butang tengah / ketik teks</span><span><b>Seterusnya ›</b><br>butang kanan / leret kiri</span></div>
       <p>Ketik pada jam di atas jika mahu <b>Mod Jam Tenang</b> (tanpa detik saat yang mencemaskan). Alat kawalan slaid (clicker) Bluetooth pada iPad turut berfungsi.</p>
       <div class="startgrid">
@@ -353,7 +356,7 @@ body[data-view=pentas]{overflow:hidden}
     <div class="ovp">
       <h2>Pelan B</h2>
       <div class="pb" id="pbList"></div>
-      <div class="ovr"><button class="big" id="pbSwap">Tukar ke versi 3 minit</button><button class="gh" id="pbReset">Set semula jam</button><button class="gh" id="sExit">Keluar ke Peta</button><button class="gh" data-close>Tutup</button></div>
+      <div class="ovr"><button class="big" id="pbSwap">Tukar versi</button><button class="gh" id="pbReset">Set semula jam</button><button class="gh" id="sExit">Keluar ke Peta</button><button class="gh" data-close>Tutup</button></div>
     </div>
   </div>
   <div class="ov" id="ovQA" hidden>
@@ -420,7 +423,7 @@ body[data-view=pentas] .toast{top:110px;bottom:auto;background:#ffd23f;color:#17
 
 <script>
 {
-const DEF = {
+const DEF_ZAP = {
 penuh: `@tajuk Pitch ZAP! Lab, 10 minit
 @durasi 10:00
 @kad 5:00, 8:00, 9:00
@@ -580,7 +583,169 @@ ZAP! Lab *tak simpan sebarang data peribadi* — murid cuma guna *kod bilik dan 
 Ini satu daripada *lebih 20 sistem digital* kami di SMK Badin, yang *lahir terus daripada masalah bilik darjah*. Kita memang *tak nampak isyarat elektrik*. Tapi dengan ZAP! Lab, kita dapat *nampak cara murid berfikir*. *Badin Hebat, Badin Fly High!* Terima kasih.
 `};
 
-const NS = 'zap-pentas:';
+const DEF_POSTED = {
+penuh: `@tajuk PostEd 2026, kertas konsep 15 minit
+@durasi 15:00
+@kad 10:00, 13:00, 14:00
+
+# Pembuka dan masalah | 0:00
+## Salam dan tajuk | 0:00
+> Slaid 1: Tajuk
+Assalamualaikum dan salam sejahtera. Yang dihormati *pengerusi sesi*, *panel penilai*, dan rakan-rakan pembentang sekalian. Saya *Abraham Bin Ebban*, guru *Reka Cipta* di *SMK Badin, Tuaran*. Hari ini saya membentangkan *kertas konsep* bertajuk *Pembangunan Model Pentaksiran Projek Berintegrasi GenAI Berteraskan Integriti Akademik bagi Mata Pelajaran Reka Cipta Sekolah Menengah*. Ini ialah *cadangan kajian*, jadi saya *belum ada dapatan*. Apa yang saya bawa hari ini ialah *masalah yang saya hadapi sendiri* sebagai guru, *model yang saya cadangkan*, dan *reka bentuk kajian* untuk membangunkannya. Saya juga amat menghargai *komen panel* di hujung pembentangan nanti. Pembentangan saya terbahagi kepada *empat bahagian*: *masalah*, *kerangka dan model*, *metodologi*, dan *sumbangan*.
+
+## Situasi di bilik darjah | 1:00
+> Slaid 2: Latar
+Izinkan saya mulakan dengan satu situasi yang semakin biasa. Hari ini, seorang murid Tingkatan 5 boleh membuka aplikasi *GenAI* di telefon dan meminta ia menulis *penyataan masalah* untuk folio. Dalam beberapa saat, dia boleh dapat *idea reka bentuk*, *senarai spesifikasi*, malah *lakaran konsep* dan *dokumentasi* yang lengkap. Semua ini boleh dibuat *di rumah*, di luar pengawasan guru. Hasilnya *kemas, tersusun dan meyakinkan*. Saya tidak menolak GenAI. Ia boleh menjadi *alat pembelajaran yang sangat baik*. Tetapi sebagai guru yang perlu menilai folio ini, saya berdepan satu soalan yang sukar: *berapa banyak* daripada folio ini benar-benar *hasil pemikiran murid* itu sendiri?
+
+## Kesahan kerja kursus terancam | 2:00
+> Slaid 3: Masalah
+Soalan ini penting kerana kedudukan kerja kursus itu sendiri. Kerja kursus Reka Cipta SPM, *Kertas 3763/2*, menyumbang *30 peratus* markah mata pelajaran. Ia *pentaksiran berisiko tinggi*, kerana markahnya dibawa ke *keputusan peperiksaan awam*. Dalam proses ini, guru perlu *memperakukan bahawa kerja itu hasil calon sendiri*. Namun setakat ini, *belum ada garis panduan khusus* tentang bagaimana penggunaan GenAI patut *dibimbing, diisytiharkan atau dinilai* dalam kerja kursus ini. Akibatnya, setiap guru membuat *keputusan sendiri*, dan ini membuka ruang kepada *ketidakseragaman* antara sekolah.
+
+## Alat pengesan bukan jawapan | 2:50
+Ramai yang bertanya, kenapa tidak gunakan sahaja *alat pengesan AI*? Kajian mendapati alat ini *tidak cukup tepat*. Ia mudah *terkeliru* apabila teks telah *diparafrasa atau diterjemah*, dan para pengkaji menasihatkan supaya keputusannya *tidak dijadikan bukti* salah laku. Lebih penting lagi, alat ini direka untuk *teks prosa*, sedangkan sebahagian besar folio Reka Cipta terdiri daripada *lakaran, lukisan beranotasi dan gambar artifak*. Jadi saya berpendapat isu sebenar bukan sekadar *menangkap murid yang meniru*. Isu sebenar ialah *kesahan*: adakah markah kerja kursus itu masih mencerminkan *kebolehan sebenar murid*?
+
+## Jurang kajian | 3:40
+> Slaid 4: Jurang
+Apabila saya menyorot literatur, saya dapati kebanyakan kajian dan kerangka tentang GenAI dalam pentaksiran dibangunkan untuk *institusi pengajian tinggi*. Contoh yang terkenal ialah *AI Assessment Scale* oleh *Perkins dan rakan-rakan*, yang dibina untuk universiti. Di luar negara, badan peperiksaan seperti *JCQ di United Kingdom* dan *International Baccalaureate* sudah mengeluarkan *garis panduan* untuk kerja kursus sekolah. Tetapi di Malaysia, khususnya untuk *kerja kursus berisiko tinggi* yang bersifat *visual dan berasaskan artifak* seperti Reka Cipta, model yang *disahkan dan khusus* masih *terhad*. Inilah *jurang* yang ingin diisi oleh kajian ini.
+
+## Tujuan dan objektif | 4:35
+> Slaid 5: Objektif
+Maka, tujuan kajian ini ialah *membangunkan model pentaksiran pelengkap* bagi kerja kursus Reka Cipta. Kajian ini mempunyai *tiga objektif*, dan setiap objektif sepadan dengan *satu fasa* kajian. *Objektif pertama*, mengenal pasti *keperluan* guru dan murid Reka Cipta tentang penggunaan GenAI dalam kerja kursus. *Objektif kedua*, mereka bentuk dan membangunkan *komponen dan elemen model* melalui *konsensus pakar*. *Objektif ketiga*, menilai *kebolehgunaan* model dalam kalangan guru, dan meninjau *kesan awalnya* terhadap *kualiti bukti proses* murid.
+
+# Kerangka dan model | 5:15
+## Kesahan sebagai paksi | 5:15
+> Slaid 6: Kerangka teori
+Seterusnya, kerangka konseptual. Kajian ini bertunjangkan *kesahan pentaksiran*. Saya merangka *integriti akademik* sebagai *persoalan kesahan*. Logiknya begini: jika murid menggunakan AI *tanpa had*, markah itu *tidak lagi mencerminkan kebolehan murid*, maka *inferens* yang kita buat daripada markah itu *tidak sah*. Pendirian ini selari dengan hujah *Dawson dan rakan-rakan, 2024*, bahawa *kesahan lebih penting* daripada sekadar menangkap meniru. Pendekatan ini juga lebih *membina* daripada pendekatan *menghukum*.
+
+## Diskursif lawan struktur | 5:55
+Daripada paksi kesahan ini, ada *empat sandaran*. Sandaran *pertama* ialah perbezaan antara *perubahan diskursif dan perubahan struktur*, yang dikemukakan oleh *Corbin dan rakan-rakan, 2025*. Perubahan *diskursif* ialah arahan atau peraturan, seperti "jangan guna AI" atau "gunakan AI secara beretika". Arahan seperti ini *mudah diabaikan* kerana guru *tidak dapat mengesahkannya*. Perubahan *struktur* pula mengubah *reka bentuk tugasan itu sendiri*, sehingga integriti *terbina dalam proses*. Model saya sengaja menggabungkan *kedua-duanya*, dengan penekanan pada *struktur*.
+
+## AIAS, AfL dan UNESCO | 6:40
+Sandaran *kedua* ialah *Skala Pentaksiran AI*, atau *AIAS*, sebagai *alat operasi* untuk menetapkan *tahap penggunaan AI* yang dibenarkan, daripada *tiada AI* hingga *penggunaan penuh*. Sandaran *ketiga* ialah prinsip *Pentaksiran untuk Pembelajaran* oleh *Black dan Wiliam*. Ia menjadi *lensa proses*, kerana kerja kursus berlangsung *berminggu-minggu*, dan guru sebenarnya berpeluang *melihat perkembangan* murid dari semasa ke semasa. Sandaran *keempat* ialah *Kerangka Kompetensi AI Guru UNESCO, 2024*, sebagai rujukan *kesediaan guru* untuk melaksanakan model ini.
+
+## Model sebagai lapisan pelengkap | 7:25
+> Slaid 7: Model pelengkap
+Jadi, apa maksud *model pelengkap*? Model ini ialah *satu lapisan prosedur* yang beroperasi *bersama Manual Pentaksiran Kerja Kursus* sedia ada. Ia *tidak mengubah rubrik rasmi* Lembaga Peperiksaan, dan *tidak menambah markah* baharu. Saya memilih pendekatan ini dengan sengaja. Model yang menuntut *perubahan dasar* memerlukan masa yang panjang dan *sukar dilaksanakan* di peringkat sekolah. Sebaliknya, model pelengkap boleh *diguna terus oleh guru* dalam kerangka yang sedia ada, sambil memberi guru *bukti yang lebih kukuh* untuk membuat pertimbangan.
+
+## Empat komponen | 8:10
+> Slaid 8: Empat komponen
+Cadangan awal model ini mempunyai *empat komponen*. *Komponen pertama*, *tahap penggunaan GenAI* ditetapkan bagi setiap peringkat folio, berasaskan AIAS. Contohnya, AI mungkin dibenarkan untuk *menjana idea awal*, tetapi tidak untuk *lakaran akhir*. *Komponen kedua*, *pengisytiharan penggunaan AI* oleh murid, iaitu murid menyatakan *alat yang digunakan, untuk apa, dan bagaimana* hasilnya diubah suai. *Komponen ketiga*, *titik semak bukti proses* serta *pengesahan lisan ringkas*. Pada titik tertentu, murid menunjukkan *draf* dan menerangkan *keputusan reka bentuk* mereka dalam *dua hingga tiga minit*. Inilah komponen *struktur* yang paling penting, kerana murid yang benar-benar membuat kerja itu *boleh menerangkannya*. *Komponen keempat*, *panduan moderasi* untuk menyokong *pertimbangan profesional guru* dan *keseragaman* antara guru. Perlu saya tegaskan, keempat-empat komponen ini masih *cadangan awal*, dan akan *diperhalusi* melalui Fasa 1 dan Fasa 2.
+
+# Metodologi | 9:25
+## DDR Jenis 2 | 9:25
+> Slaid 9: Reka bentuk DDR
+Untuk membangunkan model ini, saya menggunakan *Penyelidikan Reka Bentuk dan Pembangunan*, atau *DDR*. Lebih khusus, *DDR Jenis 2*, iaitu *kajian model*, berdasarkan *Richey dan Klein, 2007*. Jenis ini sesuai kerana matlamatnya ialah *membina dan mengesahkan sebuah model*, bukan menguji satu produk. Kajian akan dijalankan dalam *tiga fasa* di negeri *Sabah*.
+
+## Fasa 1: analisis keperluan | 9:55
+> Slaid 10: Fasa 1
+*Fasa 1* ialah *analisis keperluan*, menggunakan reka bentuk *kaedah campuran jujukan penerangan*. Fasa ini bermula dengan *tinjauan banci* terhadap *111 guru Reka Cipta* di Sabah, untuk mengenal pasti *amalan, persepsi dan keperluan* mereka berkaitan GenAI. Data ini dianalisis secara *deskriptif*. Kemudian, saya akan menjalankan *temu bual separa berstruktur* dengan *sebahagian guru responden* tadi, untuk *menerangkan* dapatan tinjauan dengan lebih mendalam. Fasa ini juga disokong *kumpulan fokus murid*, supaya suara *pengguna akhir* turut didengar. Data kualitatif dianalisis secara *tematik*.
+
+## Fasa 2: Fuzzy Delphi | 10:45
+> Slaid 11: Fasa 2
+*Fasa 2* ialah *reka bentuk dan pembangunan*. Prototaip model dibina daripada *sintesis literatur* dan *dapatan Fasa 1*. Prototaip ini kemudian disahkan secara *dalaman* oleh *15 pakar*, menggunakan *Kaedah Fuzzy Delphi*. Panel terdiri daripada *guru dan pentaksir kerja kursus* Reka Cipta, *pegawai pendidikan*, dan *ahli akademik* dalam bidang pentaksiran dan teknologi pendidikan. Sesuatu elemen diterima jika memenuhi *tiga syarat*: *nilai ambang d tidak melebihi 0.2*, *persetujuan pakar 75 peratus* ke atas, dan *skor fuzzy* melepasi nilai *alfa-cut*. Elemen yang diterima kemudian *disusun mengikut keutamaan*.
+
+## Fasa 3: penilaian | 11:35
+> Slaid 12: Fasa 3
+*Fasa 3* ialah *penilaian*, dalam dua bahagian. *Pertama*, *kebolehgunaan* model dinilai bersama *guru Reka Cipta*, iaitu sejauh mana model ini *mudah difahami dan praktikal* dilaksanakan. *Kedua*, *impak awal* terhadap *kualiti bukti proses* murid dirintis melalui *projek latihan bukan rasmi Tingkatan 4*. Saya sengaja *tidak menggunakan folio SPM sebenar*, supaya *markah SPM murid tidak terjejas*, dan *isu etika* dapat dielakkan. Kebenaran daripada *KPM, JPN, sekolah dan ibu bapa* akan diperoleh sebelum kajian bermula.
+
+## Skop kajian | 12:15
+Untuk menjelaskan *skop*, kajian ini terhad kepada *kerja kursus Reka Cipta* di *Sabah*. Model ini *tidak menggantikan* manual atau rubrik rasmi, dan *bukan alat untuk menghukum* murid. Dapatan Fasa 3 pula bersifat *rintis*, jadi ia memberi *petunjuk awal*, bukan generalisasi. Walau bagaimanapun, reka bentuk model ini boleh *diadaptasi* untuk kerja kursus *mata pelajaran lain* pada masa hadapan.
+
+# Sumbangan dan penutup | 12:50
+## Hasil dan sumbangan | 12:50
+> Slaid 13: Hasil dijangka
+Hasil yang dijangka daripada kajian ini ialah *model yang disahkan pakar*, lengkap dengan *tahap penggunaan, pengisytiharan, titik semak bukti proses, pengesahan lisan dan panduan moderasi*. Sumbangannya ada pada *tiga peringkat*. Bagi *guru*, model ini menjadi *sokongan kepada pertimbangan profesional* mereka. Bagi *dasar*, ia menjadi *input kepada perbincangan* tentang pentaksiran kerja kursus. Dan bagi *bidang ilmu*, kajian ini *meluaskan kerangka GenAI* daripada pengajian tinggi kepada *kerja kursus sekolah* yang bersifat *visual dan berasaskan artifak*.
+
+## Ayat penutup | 13:35
+> Slaid 14: Penutup. Pandang panel, bukan skrin.
+Sebagai penutup, GenAI *tidak akan hilang* dari bilik darjah kita. Soalnya bukan bagaimana *melarang*, tetapi bagaimana memastikan markah kerja kursus *terus sah dan adil*. Saya amat mengalu-alukan *pandangan panel*, khususnya tentang *reka bentuk Fasa 3* dan *kriteria pemilihan pakar*. Sekian, *terima kasih*.
+
+# Soal jawab, Pelan B dan ayat penyelamat
+?? Kenapa tajuk sebut integriti, tetapi paksi teori kesahan?
+Kerana *integriti dirangka sebagai isu kesahan*. Jika murid guna AI tanpa had, markah *tidak lagi mencerminkan kebolehan* murid, jadi inferens tentang kebolehan itu *tidak sah*. Pendekatan ini selari dengan *Dawson et al. 2024*, dan *lebih membina* daripada pendekatan menghukum.
+?? Jika rubrik rasmi tidak diubah, bagaimana model ini memberi kesan?
+Model mengubah *proses pengumpulan bukti*, bukan kriteria markah. *Titik semak* dan *pengesahan lisan* ialah perubahan *struktur* yang memberi guru *bukti lebih kukuh* untuk memperakukan keaslian.
+?? Dari mana angka 111 guru, dan bagaimana pastikan kadar respons?
+[Sebut sumber senarai guru dan tahun.] Ini *banci keseluruhan populasi*, jadi saya akan dapatkan *kerjasama JPN dan PPD*, beri *peringatan susulan*, dan sasarkan *kadar respons yang tinggi*. Jika respons rendah, saya akan *laporkan sebagai tinjauan*, bukan banci.
+?? Apa kriteria pemilihan 15 pakar?
+Pakar dipilih secara *bertujuan*: guru dan *pentaksir kerja kursus* Reka Cipta, *pegawai JPN atau LP*, dan *ahli akademik* pentaksiran dan teknologi pendidikan, dengan *pengalaman berkaitan yang mencukupi*. Saiz 15 berada dalam julat *10 hingga 50* yang dicadangkan *Jones dan Twiss*.
+?? Kenapa tidak uji terus pada folio SPM sebenar?
+Kerana *etika dan keadilan*. Folio SPM membawa *markah peperiksaan awam*. Merintis pada *projek latihan* membolehkan model diuji *tanpa risiko* kepada markah murid. Kajian lanjutan boleh dibuat selepas model *stabil*.
+?? Adakah pengesahan lisan praktikal untuk kelas besar?
+Ia *ringkas*, sekitar *dua hingga tiga minit* setiap murid, dan boleh dibuat *semasa sesi kerja projek* biasa, bukan sesi berasingan. *Kebolehlaksanaannya* akan diuji dalam *Fasa 3*.
+?? Anda guru Reka Cipta sendiri. Bagaimana elak bias?
+Saya gunakan *panel pakar luar* untuk pengesahan, *instrumen yang disahkan*, dan *triangulasi data*. Rintis akan dijalankan *di sekolah lain* jika boleh, dan saya akan *mencatat refleksi* penyelidik secara sistematik.
+?? Kenapa tidak gunakan alat pengesan AI sahaja?
+Kajian mendapati alat pengesan *tidak boleh dipercayai* dan tidak sesuai untuk *lakaran dan artifak*. Model ini memberi tumpuan kepada *bukti proses*, bukan meneka hasil akhir.
+
+!! Jam melepasi 11:00 semasa Fasa 1 => Ringkaskan Fasa 2 dan 3 kepada satu ayat setiap satu, terus ke Hasil dan Penutup.
+!! Pengerusi beri kad 2 minit lagi => Lompat ke slaid 13, sebut satu ayat sumbangan, kemudian ayat penutup.
+!! Slot rasmi hanya 10 minit => Guna versi penuh, tetapi langkau babak Alat pengesan, Diskursif lawan struktur dan Skop kajian, serta ringkaskan Empat komponen.
+!! Pengerusi minta pendekkan kepada 5 minit => Tukar ke versi ringkas 5 minit menggunakan butang di bawah.
+!! Projektor atau laptop bermasalah => Teruskan bercakap mengikut skrip ini. Edar salinan PDF slaid jika ada.
+!! Tersangkut atau terlupa ayat => Tekan Tunjuk Ayat Penuh, atau guna ayat penyelamat di bawah.
+!! Soalan yang tidak tahu jawapannya => Akui dengan jujur: "Terima kasih, itu input yang sangat baik. Saya akan ambil kira dalam kertas penuh."
+
+~ Untuk memudahkan, saya ringkaskan begini.
+~ Inilah sebenarnya teras kepada model yang saya cadangkan.
+~ Persoalannya, bagaimana ini membantu guru di bilik darjah?
+`,
+ringkas: `@tajuk PostEd 2026, versi ringkas 5 minit
+@durasi 5:00
+@kad 3:00, 4:00
+
+# Pembuka dan masalah | 0:00
+## Salam dan tajuk | 0:00
+> Slaid 1: Tajuk
+Assalamualaikum dan salam sejahtera. Yang dihormati *pengerusi sesi*, *panel penilai*, dan rakan-rakan pembentang. Saya *Abraham Bin Ebban*, guru *Reka Cipta* di *SMK Badin, Tuaran*. Saya membentangkan *kertas konsep* tentang *model pentaksiran GenAI* bagi kerja kursus Reka Cipta. Ini *cadangan kajian*, jadi saya *belum ada dapatan*, dan saya amat menghargai *komen panel* nanti.
+
+## Masalah: kesahan terancam | 0:30
+> Slaid 2 dan 3: Latar dan masalah
+Hari ini murid boleh minta *GenAI* menulis *penyataan masalah*, menjana *idea* dan *lakaran folio* di rumah, di luar pengawasan guru. Kerja kursus *Kertas 3763/2* pula menyumbang *30 peratus* markah, dan guru perlu *memperakukan keasliannya*. Namun *belum ada garis panduan khusus* tentang GenAI. *Alat pengesan AI* tidak tepat dan tidak sesuai untuk *lakaran dan artifak*. Jadi isu sebenar ialah *kesahan*: adakah markah masih mencerminkan *kebolehan sebenar murid*?
+
+## Jurang dan objektif | 1:15
+> Slaid 4 dan 5: Jurang dan objektif
+Kebanyakan kerangka GenAI dibina untuk *pengajian tinggi*. Untuk *kerja kursus sekolah berisiko tinggi* di Malaysia, model yang *disahkan* masih *terhad*. Maka kajian ini mempunyai *tiga objektif*: mengenal pasti *keperluan*, membangunkan *komponen model* melalui *konsensus pakar*, dan menilai *kebolehgunaan* serta *kesan awalnya* terhadap *bukti proses* murid.
+
+# Kerangka dan model | 1:40
+## Kerangka teori | 1:40
+> Slaid 6: Kerangka teori
+Kajian ini bertunjangkan *kesahan pentaksiran*, dengan *integriti dirangka sebagai isu kesahan*, selari dengan *Dawson dan rakan-rakan*. Ada empat sandaran: perbezaan *perubahan diskursif dan struktur* oleh *Corbin dan rakan-rakan*; *AIAS* untuk menetapkan *tahap penggunaan AI*; *Pentaksiran untuk Pembelajaran* sebagai *lensa proses*; dan *Kerangka Kompetensi AI Guru UNESCO* untuk *kesediaan guru*.
+
+## Model pelengkap dan empat komponen | 2:10
+> Slaid 7 dan 8: Model dan komponen
+Model ini ialah *lapisan pelengkap* yang beroperasi *bersama manual sedia ada*, *tanpa mengubah rubrik rasmi*. Ada *empat komponen*: *tahap penggunaan GenAI*, *pengisytiharan* oleh murid, *titik semak bukti proses dan pengesahan lisan ringkas*, serta *panduan moderasi*. Komponen ketiga paling penting kerana ia perubahan *struktur*: murid yang benar-benar membuat kerja itu *boleh menerangkannya*.
+
+# Metodologi | 2:45
+## DDR dan tiga fasa | 2:45
+> Slaid 9 hingga 12: Metodologi
+Kajian menggunakan *DDR Jenis 2*, iaitu *kajian model*, dalam *tiga fasa* di Sabah. *Fasa 1*, *analisis keperluan* secara *kaedah campuran*: *tinjauan banci 111 guru*, temu bual guru dan kumpulan fokus murid. *Fasa 2*, prototaip disahkan oleh *15 pakar* melalui *Kaedah Fuzzy Delphi*, dengan syarat *nilai d tidak melebihi 0.2* dan *persetujuan 75 peratus*. *Fasa 3*, menilai *kebolehgunaan* bersama guru, dan merintis impak pada *projek latihan bukan rasmi Tingkatan 4*, supaya *markah SPM tidak terjejas*.
+
+# Sumbangan dan penutup | 3:30
+## Hasil dan penutup | 3:30
+> Slaid 13 dan 14: Hasil dan penutup
+Hasilnya ialah *model yang disahkan pakar*, sebagai *sokongan kepada pertimbangan guru* dan *input kepada dasar* pentaksiran kerja kursus. GenAI *tidak akan hilang*. Soalnya bagaimana memastikan markah kerja kursus *terus sah dan adil*. Saya mengalu-alukan *pandangan panel*, khususnya tentang *Fasa 3* dan *kriteria pakar*. Sekian, *terima kasih*.
+`};
+
+const PROJECTS = {
+  zap: {nama: 'ZAP! Lab · Pitch Perfect JPN', sub: 'ZAP! Lab · Pitch Perfect JPN Sabah, 7 Dis', ns: 'zap-pentas:', def: DEF_ZAP,
+    s: {penuh: '10 minit', ringkas: '3 minit'}, l: {penuh: 'Pitching 10 minit', ringkas: 'Versi ringkas 3 minit'},
+    kad: 'Garis kuning menandakan kad amaran masa Cikgu Debbie.', planH: null, plan: null},
+  posted: {nama: 'PostEd Colloquium 2026 · UMS', sub: 'PostEd Colloquium 2026 · FPPS UMS, 16 Dis', ns: 'posted-pentas:', def: DEF_POSTED,
+    s: {penuh: '15 minit', ringkas: '5 minit'}, l: {penuh: 'Pembentangan 15 minit', ringkas: 'Versi ringkas 5 minit'},
+    kad: 'Garis kuning menandakan masa semakan diri pada minit ke-10, 13 dan 14 (atau kad amaran pengerusi sesi).',
+    planH: 'Pelan hafalan hingga 16 Dis',
+    plan: [
+      ['Hingga 11 Dis:', 'buka <b>Latih</b> dan lalui semua babak pada <b>Teks penuh</b> sambil sebut dengan kuat. Tekan <b>Lancar</b> apabila tidak tersangkut.'],
+      ['12 hingga 14 Dis:', 'pilih <b>Utamakan yang lemah</b> sehingga setiap babak mencapai tahap <b>Kosong</b>. Buat satu raptai penuh dalam <b>Mod Pentas</b> setiap hari dan bandingkan masa.'],
+      ['15 Dis:', 'tandakan <b>Uji ingatan rangka</b>, kemudian raptai bersama slaid sebenar dan rakam diri sekali. Baca semua soalan <b>S&amp;J</b>.'],
+      ['16 Dis, di sesi:', 'buka <b>Mod Pentas</b> pada iPad. Tekan <b>Seterusnya ›</b> setiap kali tukar slaid; isyarat slaid tertera dalam kotak oren.']]}
+};
+const PKEY = 'skrip-pentas:projek';
+let proj = 'zap'; try { proj = localStorage.getItem(PKEY) || 'zap'; } catch (e) {}
+if (!PROJECTS[proj]) proj = 'zap';
+const PRJ = PROJECTS[proj], DEF = PRJ.def;
+const NS = PRJ.ns;
 const LS = {
   get(k, d) { try { const v = localStorage.getItem(NS + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
   set(k, v) { try { localStorage.setItem(NS + k, JSON.stringify(v)); } catch (e) {} }
@@ -923,7 +1088,7 @@ function renderStage() {
   $('#sAdv').textContent = nb ? 'Seterusnya ›' : (st.begun ? 'Tamat & rekod ✓' : 'Babak akhir');
   $('#sProg').innerHTML = B.map((x, j) => `<i class="${j < st.i ? 'done' : j === st.i ? 'cur' : ''}" style="--w:${Math.max(3, x.end - x.t)}"></i>`).join('');
   $$('#sModes button').forEach(x => x.classList.toggle('on', x.dataset.m === ui.mode));
-  $('#pbSwap').textContent = ver === 'penuh' ? 'Tukar ke versi 3 minit' : 'Tukar ke versi 10 minit';
+  $('#pbSwap').textContent = 'Tukar ke versi ' + PRJ.s[ver === 'penuh' ? 'ringkas' : 'penuh'];
   $('#sPause').hidden = !st.begun;
   tick();
 }
@@ -1021,7 +1186,7 @@ $('#sPB').addEventListener('click', () => {
   $('#pbList').innerHTML = pb.map(x => `<div><b>${esc(x.w)}</b>${esc(x.d)}</div>`).join('') || '<p>Tiada Pelan B dalam skrip.</p>';
   $('#ovPB').hidden = false;
 });
-$('#pbSwap').addEventListener('click', () => { setVer(ver === 'penuh' ? 'ringkas' : 'penuh'); resetStage(); toast(ver === 'penuh' ? 'Versi 10 minit' : 'Versi ringkas 3 minit'); });
+$('#pbSwap').addEventListener('click', () => { setVer(ver === 'penuh' ? 'ringkas' : 'penuh'); resetStage(); toast(PRJ.l[ver]); });
 $('#pbReset').addEventListener('click', resetStage);
 function openQA() {
   const qa = P[ver].qa.length ? P[ver].qa : P.penuh.qa;
@@ -1079,7 +1244,7 @@ function edStats() {
   const custom = val.trim() !== DEF[ver].trim() ? ' (Versi suntingan tersimpan — tekan Pulih skrip asal jika mahu skrip asal terkini.)' : '';
   eMsg(`${p.beats.length} babak, ${p.secs.length} bahagian, ${p.qa.length} soalan S&J, ${p.planb.length} baris Pelan B.` + (noKw.length ? ` Belum ada kata kunci: ${noKw.join(', ')}.` : '') + custom);
 }
-function renderEdit() { $('#eVer').textContent = ver === 'penuh' ? '10 minit' : '3 minit'; $('#eTxt').value = texts[ver]; edStats(); }
+function renderEdit() { $('#eVer').textContent = PRJ.s[ver]; $('#eTxt').value = texts[ver]; edStats(); }
 let edT; $('#eTxt').addEventListener('input', () => { clearTimeout(edT); edT = setTimeout(edStats, 400); });
 $('#eSave').addEventListener('click', () => {
   const v = $('#eTxt').value, p = parse(v);
@@ -1144,6 +1309,22 @@ document.addEventListener('keydown', e => {
   }
 });
 
+/* ---------- pembentangan ---------- */
+function applyProj() {
+  $('#brandSub').textContent = PRJ.sub;
+  document.title = 'Skrip Pentas · ' + PRJ.nama;
+  $$('[data-ver][data-lab]').forEach(b => { b.textContent = PRJ[b.dataset.lab][b.dataset.ver]; });
+  $('#kadNote').textContent = PRJ.kad;
+  if (PRJ.planH) $('#planH').textContent = PRJ.planH;
+  if (PRJ.plan) $('#planL').innerHTML = PRJ.plan.map(([a, b]) => `<li><b>${a}</b> ${b}</li>`).join('');
+  const sel = $('#projSel');
+  sel.innerHTML = Object.entries(PROJECTS).map(([k, v]) => `<option value="${k}"${k === proj ? ' selected' : ''}>${esc(v.nama)}</option>`).join('');
+  sel.addEventListener('change', () => {
+    try { localStorage.setItem(PKEY, sel.value); } catch (e) {}
+    location.hash = '#peta'; location.reload();
+  });
+}
+applyProj();
 route();
 setInterval(tick, 250);
 }
