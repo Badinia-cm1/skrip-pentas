@@ -16,7 +16,13 @@ Pilih pembentangan dan versi skrip melalui menu di bahagian atas. Aplikasi menyi
 3. **Pentas** — Pilih **Kata kunci** atau **Teks penuh**. Laraskan saiz teks dengan **A−** dan **A+**. Gunakan **Tunjuk ayat penuh** jika terlupa sambungan ayat. **Pelan B** dan **S&J** boleh dibuka semasa pembentangan.
 4. **Edit skrip** — Pilih versi yang ingin diubah, sunting teks dan tekan **Simpan**. Buka **Format skrip** untuk melihat cara menandakan babak, masa, kata kunci dan soalan.
 
+## Istilah penyelidikan PostEd
+
+Di tab **Peta**, buka **Glosari penyelidikan dan contoh jawapan panel**. Pilih satu daripada 25 entri untuk membaca maksud dan contoh jawapan. Istilah seperti *threshold value* dan *Explanatory Sequential Mixed Methods Design* dipaparkan dalam huruf condong. Kebolehgunaan dan kajian rintis kekal dalam Bahasa Melayu.
+
 ## Audio latihan mengikut babak
+
+Rakaman PostEd 8:36 merangkumi 10 babak dan 66 ayat. Dalam babak 3, ketik ayat tentang *assessment validity* atau soalan selepasnya untuk mengulang setiap bahagian secara berasingan.
 
 Pilih **PostEd Colloquium 2026**, versi **8–9 minit**, kemudian buka **Latih**. Rakaman Sadaltager selama 8 minit 36 saat boleh dimainkan secara berterusan atau satu babak pada satu masa.
 
