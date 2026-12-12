@@ -197,7 +197,7 @@ select{min-height:44px;border-radius:10px;border:1px solid var(--line);backgroun
 #clipLoop{accent-color:var(--zap);width:19px;height:19px}
 #practiceAudio .sw{min-height:44px}
 #listenAll[aria-pressed=true]{background:var(--zap);color:var(--on)}
-#v-latih.follow #lLvl,#v-latih.follow .hint,#v-latih.follow .dockw,#v-latih.follow .sw:has(#clipLoop){display:none}
+#v-latih.follow #lLvl,#v-latih.follow .hint,#v-latih.follow .dock > :not(#lNextBottom):not(#lPrevBottom),#v-latih.follow .sw:has(#clipLoop){display:none}
 #syncOptions{display:flex;flex-wrap:wrap;align-items:center;gap:0 18px;margin-top:3px}
 #syncOptions input{width:18px;height:18px;accent-color:var(--zap)}
 #sentencePosition{margin-left:auto;font-variant-numeric:tabular-nums}
@@ -223,13 +223,24 @@ select{min-height:44px;border-radius:10px;border:1px solid var(--line);backgroun
 .wd.on .kwm,.show .kwm{color:var(--zap);font-weight:700}
 .f{font-weight:700}
 .dockw{position:sticky;bottom:0;z-index:4;background:var(--bg);border-top:1px solid var(--line);padding:10px max(4vw,16px) max(10px,env(safe-area-inset-bottom))}
-.dock{max-width:1000px;margin:0 auto;display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:10px;align-items:stretch}
+.dock{max-width:1000px;margin:0 auto;display:flex;gap:10px;align-items:stretch}
 .dock .btn{min-height:60px}
 .rate{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .rate button{min-height:60px;border-radius:14px;border:1px solid var(--line);background:var(--soft);font:800 19px/1.15 Archivo,sans-serif;display:grid;place-items:center;align-content:center}
 .rate small{font:400 13px "Atkinson Hyperlegible",sans-serif;color:var(--mute)}
 .rate button:active{background:var(--line)}
-@media(max-width:640px){.dock{grid-template-columns:1fr 1fr}.dock .rate{grid-column:1/-1}}
+#lNextBottom{margin-left:auto;white-space:nowrap;touch-action:manipulation}
+#lPrevBottom{white-space:nowrap;touch-action:manipulation}
+#lPrevBottom:disabled,#lNextBottom:disabled{opacity:.5;cursor:default}
+.dock .rate{flex:1}
+@media(max-width:1050px){
+  .dock{flex-wrap:wrap;gap:6px}
+  .dock .btn{flex:1;min-height:46px;padding:4px 8px;font-size:15px}
+  .dock .rate{order:1;flex:0 0 100%;gap:6px}
+  .dock .rate button{min-height:50px;font-size:16px;padding:3px}
+  .dock .rate small{font-size:12px}
+}
+@media(max-width:480px){.dock .btn{padding:4px;font-size:14px}#lNextBottom{order:1}#lShow,#lSay{order:0}.dock:has(#lSay:not([hidden])) #lNextBottom{order:0}.dock:has(#lSay:not([hidden])) :is(#lShow,#lSay){order:1}#lRate{order:2}.dock:has(#lSay:not([hidden])) #lNextBottom{flex-basis:46%}.dock:has(#lSay:not([hidden])) #lPrevBottom{flex-basis:46%}}
 .hint{color:var(--mute);font-size:15px;margin:16px 0 0}
 </style>
 <main id="v-latih" class="view">
@@ -270,8 +281,10 @@ select{min-height:44px;border-radius:10px;border:1px solid var(--line);backgroun
     <p class="hint">Sebut babak ini dengan kuat dahulu, kemudian tekan <b>Tunjuk teks penuh</b> untuk menyemak dan nilai diri dengan jujur. Ketik mana-mana perkataan bergaris untuk mengintai satu perkataan sahaja. Papan kekunci: Space tunjuk teks, 1 Lupa, 2 Tersangkut, 3 Lancar, anak panah ‹/› tukar babak.</p>
   </section>
   <div class="dockw"><div class="dock">
+    <button type="button" class="btn" id="lPrevBottom" title="Kembali ke babak sebelumnya">‹ Sebelum</button>
     <button class="btn" id="lShow">Tunjuk teks penuh</button><button class="btn" id="lSay">Dengar sebutan</button>
     <div class="rate" id="lRate"><button data-r="0">Lupa<small>1 · tahap turun</small></button><button data-r="1">Tersangkut<small>2 · tahap kekal</small></button><button data-r="2">Lancar<small>3 · tahap naik</small></button></div>
+    <button type="button" class="btn pri" id="lNextBottom" title="Tukar babak tanpa penilaian">Seterusnya ›</button>
   </div></div>
 </main>
 
@@ -1297,8 +1310,8 @@ function renderLatih() {
   const i = L.q[L.pos], b = B[i], m = mget(b), lvl = following ? 1 : m.l;
   syncClip(b);
   $('#lPos').textContent = `${L.pos + 1} / ${L.q.length}`;
-  $('#lPrevB').disabled = L.pos <= 0;
-  $('#lNextB').disabled = L.q.length <= 1 || (following && L.pos === 9);
+  $('#lPrevBottom').disabled = $('#lPrevB').disabled = L.pos <= 0;
+  $('#lNextBottom').disabled = $('#lNextB').disabled = L.q.length <= 1 || (following && L.pos === 9);
   $('#lSecName').textContent = S.secs[b.sec].name;
   $('#lTime').textContent = (b.est ? 'anggaran ' : 'sasaran ') + fmt(b.t);
   $('#lPrev').textContent = i > 0 ? `Sebelum ini: ${lastWords(B[i - 1], 9)}` : 'Babak pertama. Mulakan dengan suara yang tenang dan yakin.';
@@ -1331,8 +1344,10 @@ function doRate(r) { const B = P[ver].beats; if (!B.length) return; rateBeat(B[L
 function toggleShow() { L.show = !L.show; $('#lTxt').classList.toggle('show', L.show); $('#lShow').textContent = L.show ? 'Sorok semula' : 'Tunjuk teks penuh'; }
 $('#lTxt').addEventListener('click', e => { const w = e.target.closest('.wd'); if (w) w.classList.toggle('on'); });
 $('#lShow').addEventListener('click', toggleShow);
+$('#lPrevBottom').addEventListener('click', () => latNav(-1));
 $('#lPrevB').addEventListener('click', () => latNav(-1));
 $('#lNextB').addEventListener('click', () => latNav(1));
+$('#lNextBottom').addEventListener('click', () => latNav(1));
 $('#lRate').addEventListener('click', e => { const b = e.target.closest('[data-r]'); if (b) doRate(+b.dataset.r); });
 $('#lSec').addEventListener('change', e => { stopSay(); L.sec = e.target.value; buildQ(); L.show = false; renderLatih(); });
 $('#lWeak').addEventListener('change', e => { stopSay(); L.weak = e.target.checked; buildQ(); L.show = false; renderLatih(); });
@@ -1723,7 +1738,7 @@ function route() {
 addEventListener('hashchange', route);
 
 document.addEventListener('keydown', e => {
-  if (e.target.closest && e.target.closest('input,textarea,select,#practiceAudio')) return;
+  if (e.target.closest && e.target.closest('input,textarea,select,#practiceAudio,#lNextBottom,#lPrevBottom')) return;
   const v = document.body.dataset.view, k = e.key;
   if (v === 'pentas') {
     if (!$('#ovStart').hidden) { if (k === ' ' || k === 'Enter') { e.preventDefault(); begin(); } return; }
