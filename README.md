@@ -18,7 +18,31 @@ Pilih pembentangan dan versi skrip melalui menu di bahagian atas. Aplikasi menyi
 
 ## Audio latihan mengikut babak
 
-Pilih **PostEd Colloquium 2026**, versi **8–9 minit**, kemudian buka **Latih**. Rakaman Sadaltager selama 8 minit 36 saat terbahagi kepada 10 klip mengikut masa mula setiap slaid.
+Pilih **PostEd Colloquium 2026**, versi **8–9 minit**, kemudian buka **Latih**. Rakaman Sadaltager selama 8 minit 36 saat boleh dimainkan secara berterusan atau satu babak pada satu masa.
+
+### Ketik dan ulang ayat
+
+1. Ketik mana-mana ayat untuk memainkan audio dari permulaan ayat itu. Bacaan akan bersambung ke ayat seterusnya.
+2. Tandakan **Ulang ayat** untuk mengulang ayat semasa sahaja. Ketik ayat lain untuk menukar pilihan. Bingkai berwarna menandakan ayat yang sedang diulang.
+3. Matikan **Ulang ayat** untuk menyambung bacaan pada kedudukan semasa. Jika mahu berhenti seketika, tekan jeda.
+
+Fungsi ini tersedia dalam **Dengar penuh** dan latihan satu babak. **Ulang ayat** dan **Ulang babak** digunakan secara bergilir. Dalam mod hafalan, ketik perkataan bergaris untuk mengintai jawapan atau ketik ruang di tepi ayat untuk mendengar. Dengan papan kekunci, pilih ayat menggunakan Tab dan tekan Enter atau bar ruang.
+
+### Ikut bacaan ayat demi ayat
+
+Dalam kedua-dua mod audio, **Sorot ayat** menandakan ayat semasa dan **Skrol automatik** membawa ayat itu ke ruang bacaan. Penunjuk seperti **Ayat 3 / 7** menunjukkan kedudukan dalam babak. Kedua-dua fungsi aktif secara lalai. Pelayar menyimpan pilihan anda.
+
+Untuk membaca semula bahagian terdahulu, matikan **Skrol automatik** dan skrol sendiri. Hidupkan semula untuk kembali ke ayat yang sedang dibaca. Sorotan mengikut masa rakaman walaupun anda melompat ke masa lain atau mengulang babak. Pilih **Teks penuh** untuk melihat semua perkataan dalam mod satu babak.
+
+### Dengar penuh
+
+Tekan **Dengar penuh · 8:36** untuk bermula dari babak pertama. Teks penuh bertukar secara automatik mengikut kedudukan audio. Mod ini mengikut urutan asal 10 slaid walaupun anda sedang berlatih mengikut bahagian atau tahap penguasaan.
+
+- Gunakan bar masa, menu babak atau anak panah untuk melompat ke bahagian yang ingin didengar. Tekan **Dari awal** untuk memainkan semula seluruh rakaman.
+- Tekan jeda untuk berhenti seketika. Tekan **Kembali ke satu babak** untuk berlatih dan mengulang babak semasa.
+- Mod ini tersedia apabila teks lisan semua babak sepadan dengan skrip asal PostEd. Pertukaran automatik hanya melibatkan skrip dalam aplikasi. Slaid PowerPoint masih dikawal secara berasingan.
+
+### Dengar satu babak
 
 1. Pilih babak dalam menu **Audio latihan**. Jika mahu melihat kesemua 10 babak, pilih **Semua bahagian** di atas.
 2. Tekan butang main untuk mendengar sekali. Gunakan bar masa untuk mengulang bahagian yang sukar atau tekan **Dari awal** untuk memulakan semula klip.
@@ -26,7 +50,7 @@ Pilih **PostEd Colloquium 2026**, versi **8–9 minit**, kemudian buka **Latih**
 
 Audio berhenti apabila anda bertukar babak. Untuk versi kecemasan, ZAP! Lab atau babak yang teks lisannya telah diubah, gunakan **Dengar sebutan**.
 
-Kesemua klip MP3 disertakan dalam `index.html` (sekitar 7 MB). Fail WAV dan folder audio berasingan tidak diperlukan.
+Rakaman penuh dan kesemua klip MP3 disertakan dalam `index.html` (sekitar 19.4 MB). Fail WAV dan folder audio berasingan tidak diperlukan.
 
 ## Raptai PostEd 2026
 
