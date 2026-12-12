@@ -36,6 +36,19 @@ body[data-view=peta] #v-peta,body[data-view=latih] #v-latih,body[data-view=edit]
 .btn.pri{background:var(--zap);border-color:var(--zap);color:var(--on)}
 .mute{color:var(--mute)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* Kekalkan satu babak bagi setiap slaid PostEd. */
+.st-main:has(.st-brief) .st-cue{font-size:calc(clamp(28px,4vw,40px) * var(--s));margin:4px 0 10px}
+.st-brief .st-lines{gap:clamp(6px,1vh,12px)}
+.st-brief .st-lines li{font-size:calc(clamp(22px,2.95vw,27px) * var(--s));line-height:1.23}
+.st-brief .st-start{margin-bottom:10px;font-size:calc(21px * var(--s))}
+@media(min-width:701px) and (max-height:820px){
+.st-main:has(.st-brief){padding-block:8px}
+.st-main:has(.st-brief) .st-cue{font-size:calc(29px * var(--s));margin:1px 0 6px}
+.st-brief .st-start{padding:5px 12px}
+.st-brief .st-start small{display:inline;margin-right:9px}
+.st-brief .st-lines li{font-size:calc(clamp(20px,2.18vw,24px) * var(--s))}
+}
 </style>
 </head>
 <body data-view="peta">
@@ -591,15 +604,15 @@ penuh: `@tajuk PostEd 2026, Bilik BT4, 10.30 pagi (sasaran 8 hingga 9 minit)
 # Pengenalan | 0:00
 ## Salam dan tajuk | 0:00
 > Slaid 1: Muka depan
-Assalamualaikum dan salam sejahtera. Yang dihormati *moderator*, *panel*, dan rakan-rakan pembentang. Saya *Abraham Bin Ebban*, guru *Reka Cipta* di *SMK Badin, Tuaran*. Saya membentangkan *kertas konsep* tentang *pembangunan model pentaksiran projek berintegrasi GenAI* bagi Reka Cipta. Ini *cadangan kajian*, jadi saya akan kongsikan *jangkaan dapatan*, bukan dapatan.
+Assalamualaikum dan salam sejahtera. Yang dihormati *moderator*, *panel* dan rakan-rakan pembentang. Saya *Abraham Bin Ebban*, guru *Reka Cipta* di *SMK Badin, Tuaran*. Saya mencadangkan *model pentaksiran projek berintegrasi GenAI* bagi Reka Cipta. Hari ini saya akan terangkan *reka bentuk kajian* dan *hasil yang saya jangkakan*.
 
 ## Latar kajian | 0:30
 > Slaid 2: Pengenalan
-Hari ini, murid boleh meminta *GenAI* menulis *penyataan masalah*, menjana *idea reka bentuk*, malah menghasilkan *lakaran dan dokumentasi folio*, semuanya *di rumah*, di luar pengawasan guru. Bagi Reka Cipta, ini penting kerana *kerja kursus Kertas 3763/2* ialah *keperluan pensijilan SPM*. Ia dilaksanakan *selama setahun*, dari *April Tingkatan 4 hingga Mac Tingkatan 5*, dan membawa *60 markah*, iaitu *30 untuk folio* dan *30 untuk artifak*, bersamaan *30 peratus* markah mata pelajaran mengikut wajaran *Lembaga Peperiksaan*. Saya tidak menolak GenAI, kerana ia boleh menjadi *alat pembelajaran yang baik*. Tetapi sebagai pentaksir, saya perlu membuat satu keputusan: *adakah keputusan reka bentuk dalam folio ini benar-benar milik murid*?
+Bayangkan seorang murid menyerahkan *folio* yang lengkap dengan idea dan lakaran yang meyakinkan. Di rumah, murid boleh meminta *GenAI* menghuraikan masalah, menjana *idea reka bentuk*, menghasilkan *lakaran* dan menyediakan *dokumentasi*. Sebagai guru, bagaimana saya hendak mengenal pasti keputusan yang murid itu buat sendiri? Soalan ini penting kerana *kerja kursus Reka Cipta*, Kertas 3763/2, ialah *keperluan pensijilan SPM*. Murid menyiapkannya selama *setahun*, dari *April Tingkatan 4 hingga Mac Tingkatan 5*. Skor mentahnya *60 markah*, iaitu *30 untuk folio* dan *30 untuk artifak*. Wajaran kertas ini ialah *30 peratus* daripada markah mata pelajaran.
 
 ## Pernyataan masalah | 1:35
 > Slaid 3: Pernyataan masalah
-Manual Pentaksiran Kerja Kursus, *perenggan 3.8*, mewajibkan guru *memperakukan pada setiap peringkat* bahawa kerja calon dihasilkan *sendiri tanpa bantuan pihak luar*. Tetapi manual itu *tidak menjelaskan kedudukan GenAI*, dan tidak menyatakan *bukti yang memadai* untuk perakuan tersebut. *Panduan Literasi AI KPM* pula sudah memberi contoh *log proses AI*, tetapi belum dikaitkan dengan *borang perakuan PEC* dan *rubrik Reka Cipta*. Kerangka seperti *AIAS* membantu menetapkan *tahap penggunaan AI* bagi sesuatu tugasan, tetapi *tidak menentukan bukti* yang diperlukan guru untuk memperakukan *folio dan artifak*. Amalan guru Reka Cipta dalam situasi ini *mungkin berbeza*, dan perkara ini *akan diteliti* dalam Fasa 1. Jadi isu terasnya ialah *kesahan*: *apakah bukti tambahan yang memadai* untuk guru memperakukan keputusan reka bentuk murid apabila GenAI terlibat dalam *perkembangan idea*?
+*Manual Pentaksiran Kerja Kursus*, atau MPKK, menerangkan tanggungjawab guru dalam *perenggan 3.8*. Pada *setiap peringkat*, guru perlu memperakukan bahawa, sepanjang pengetahuannya, murid menghasilkan kerja itu sendiri di bawah pengawasan guru tanpa bantuan pihak luar. Namun, manual ini *tidak menyebut GenAI*. *Panduan Literasi AI KPM* memberi contoh *log proses AI*. Bagaimana guru boleh menggunakan log itu bersama *borang perakuan PEC* dan *rubrik Reka Cipta*? Skala Pentaksiran AI, atau *AIAS*, membantu guru menetapkan tahap penggunaan AI bagi sesuatu tugasan. Guru masih perlu menentukan *bukti sumbangan murid*. Saya akan meneliti amalan guru dalam *Fasa 1*. Di sinilah timbul persoalan *kesahan*. *Apakah bukti tambahan yang memadai* untuk memperakukan keputusan reka bentuk murid apabila GenAI membantu perkembangan idea?
 
 ## Objektif kajian | 2:55
 > Slaid 4: Objektif
@@ -607,16 +620,16 @@ Maka, kajian ini bertujuan membangunkan *model pentaksiran pelengkap* dengan *ti
 
 ## Kepentingan kajian | 3:30
 > Slaid 5: Kepentingan kajian
-Kajian ini penting terutamanya kepada *guru*, yang memerlukan *bukti yang lebih kukuh* untuk memperakukan keaslian, dan kepada *murid*, yang memerlukan *panduan yang jelas dan adil* tentang penggunaan AI. Ia juga menjadi *input kepada dasar* pentaksiran dan *meluaskan kerangka GenAI* kepada kerja kursus sekolah.
+Bagi *guru*, model ini diharap dapat menyokong pertimbangan profesional semasa memperakukan kerja murid. *Murid* pula memerlukan panduan yang jelas tentang penggunaan GenAI. Kajian ini juga boleh menyumbang kepada *perbincangan dasar* dan memperluas penyelidikan pentaksiran GenAI kepada *kerja kursus sekolah*.
 
 # Kaedah kajian | 3:55
 ## Reka bentuk DDR | 3:55
 > Slaid 6: Kaedah kajian, reka bentuk
-Kajian ini menggunakan *Penyelidikan Reka Bentuk dan Pembangunan*, iaitu *DDR Jenis 2* atau *kajian model*, berdasarkan *Richey dan Klein*. Reka bentuk ini sesuai kerana matlamatnya ialah *membina dan mengesahkan sebuah model*. Kajian dijalankan dalam *tiga fasa* di *Sabah*, dan setiap fasa menjawab *satu objektif*: *analisis keperluan*, *reka bentuk dan pembangunan*, dan *penilaian*.
+Saya akan menggunakan *Penyelidikan Reka Bentuk dan Pembangunan*, atau *DDR Jenis 2*, berdasarkan *Richey dan Klein*. Saya memilih reka bentuk ini kerana saya mahu *membina dan menilai model*. Kajian di *Sabah* ini mempunyai *tiga fasa*. Setiap fasa menjawab satu objektif, bermula dengan *analisis keperluan*, diikuti *reka bentuk dan pembangunan*, kemudian *penilaian*.
 
 ## Peserta, data dan analisis | 4:30
 > Slaid 7: Kaedah kajian, peserta dan data
-*Fasa 1* menggunakan *kaedah campuran jujukan penerangan*. *Semua guru Reka Cipta di Sabah* yang memenuhi kriteria *akan dijemput* menjawab *soal selidik*. Pangkalan data *e-DataGuruRC Sabah* oleh *JPN Sabah* merekodkan *129 guru Reka Cipta* yang *masih mengajar* pada *Disember 2026*. Data dianalisis secara *deskriptif*, diikuti *temu bual guru* dan *kumpulan fokus murid* secara *tematik*. *Fasa 2* membina *prototaip* dan menilainya melalui *Kaedah Fuzzy Delphi* bersama *15 pakar* dalam *tiga bidang kepakaran*. *Fasa 3* menilai *kebolehgunaan* model, termasuk *halangan* dan *masa guru*. Rintis pada *projek latihan bukan rasmi Tingkatan 4* pula melaporkan *ciri bukti proses* yang dapat dikumpulkan, *tanpa mendakwa sebarang perubahan*. *Markah SPM tidak terjejas*. Saya akan mendapatkan *kelulusan dan persetujuan* yang berkaitan *sebelum pengumpulan data*.
+*Fasa 1* menggunakan *kaedah campuran jujukan penerangan*. Rekod *e-DataGuruRC JPN Sabah* bagi *Disember 2026* menyenaraikan *129 guru* Reka Cipta yang masih mengajar. Saya akan menjemput *semua yang layak* menjawab soal selidik dan menganalisis respons secara *deskriptif*. Saya akan menemu bual sebahagian responden untuk *menjelaskan pola respons*. Kumpulan fokus murid akan melengkapkan pandangan guru. Saya akan menganalisis data temu bual dan kumpulan fokus secara *tematik*. Dalam *Fasa 2*, saya akan membina prototaip dan mendapatkan konsensus *15 pakar* dalam tiga bidang melalui *Kaedah Fuzzy Delphi*. *Fasa 3* menilai kebolehgunaan, halangan dan masa guru serta menghuraikan kualiti bukti proses dalam *projek latihan Tingkatan 4*. Rintis ini *tidak menjejaskan markah SPM*. Saya akan mendapatkan *kelulusan dan persetujuan* sebelum mengumpul data.
 
 # Jangkaan dapatan | 5:45
 ## Jangkaan setiap objektif | 5:45
@@ -624,27 +637,27 @@ Kajian ini menggunakan *Penyelidikan Reka Bentuk dan Pembangunan*, iaitu *DDR Je
 Jangkaan dapatan saya nyatakan sebagai *hasil yang boleh dilaporkan*, walau apa pun keputusannya. Untuk *objektif pertama*, dijangka terhasil *profil penggunaan GenAI*, *cara guru memperakukan kerja murid*, dan *keperluan sokongan* guru di Sabah. Asasnya ialah tinjauan yang diikuti temu bual untuk *menerangkan pola respons*, serta pandangan murid. Untuk *objektif kedua*, dijangka terhasil *prototaip model* yang memperincikan prosedur *pengisytiharan*, *semakan bukti* dan *moderasi*, diperhalus mengikut *dapatan Fasa 1* dan *konsensus pakar*. Untuk *objektif ketiga*, dijangka terhasil *profil kebolehgunaan*, *halangan pelaksanaan*, dan *ciri bukti proses* yang diperoleh semasa rintis.
 
 ## Model yang dijangka | 6:40
-> Slaid 9: Model dan asas teori
-Model ini dijangka mempunyai *empat komponen*: *tahap penggunaan GenAI*, *pengisytiharan AI* oleh murid, *titik semak bukti proses*, dan *panduan moderasi*. Contohnya, dalam projek latihan Tingkatan 4, seorang murid *menukar pemegang bersegi kepada pemegang bulat* antara lakaran pertama dan kedua, contohnya supaya *lebih selesa digenggam*. Guru meminta murid *menunjukkan perubahan itu*, *menerangkan sebab pemilihannya*, dan *menyatakan bantuan GenAI* yang digunakan, jika ada. Guru kemudian *memadankan penjelasan itu* dengan *lakaran* dan *pemerhatiannya*. Penjelasan lisan hanya *satu sumber bukti*, supaya *kepetahan bercakap* tidak menjadi ukuran tunggal keaslian. Tahap AI dalam rintis juga *tidak mewakili kebenaran* untuk kerja kursus SPM sebenar. Model ini ialah *lapisan pelengkap* kepada manual pentaksiran, dan *tidak mengubah rubrik rasmi*. Asasnya ialah *kesahan pentaksiran*, *perubahan struktur*, *AIAS* dan *Pentaksiran untuk Pembelajaran*.
+> Slaid 9: Komponen di kanan, lakaran di kiri
+Di *sebelah kanan* ialah empat komponen yang saya cadangkan. Guru menetapkan *tahap penggunaan GenAI* dan murid *mengisytiharkan bantuan* yang diterima. Guru menyemak *bukti proses* pada titik tertentu dan menggunakan *panduan moderasi* untuk penyelarasan. Lihat *komponen ketiga* melalui dua lakaran di *sebelah kiri*. Bayangkan murid ini menjelaskan, “*GenAI mencadangkan beberapa bentuk*. Saya *pilih pemegang bulat* supaya *lebih selesa digenggam*.” Guru meminta murid menunjukkan perubahan daripada *bersegi kepada bulat*. Guru memadankan penjelasan itu dengan *kedua-dua lakaran* dan *pemerhatiannya sendiri*. Dengan cara ini, guru tidak bergantung pada *kepetahan murid* semata-mata. Model ini *mengekalkan rubrik rasmi*. Tahap penggunaan GenAI dalam *projek latihan* ini tidak memberi kebenaran menggunakan GenAI dalam kerja kursus SPM.
 
 # Kesimpulan | 7:55
 ## Kesimpulan dan penutup | 7:55
-> Slaid 10: Kesimpulan
-Sebagai kesimpulan, saya mencadangkan model untuk membantu guru menilai *sumbangan murid* berdasarkan *perkembangan lakaran*, *penjelasan murid* dan *pemerhatian guru*. *Pakar* akan menilai komponen model. *Rintis Tingkatan 4* pula akan menunjukkan *bukti yang dapat dikumpulkan*, serta *masa dan usaha* yang diperlukan oleh guru. Saya ingin mendapatkan *pandangan panel* tentang satu soalan: *apakah bukti minimum yang memadai* untuk guru mengesahkan keputusan reka bentuk murid? Sekian, *terima kasih*.
+> Slaid 10: Kekal di sini ketika meminta pandangan panel
+Kajian ini menumpukan cara guru mengenal pasti *sumbangan murid* apabila GenAI membantu perkembangan idea. Sumbangan yang saya jangkakan ialah *panduan praktikal* untuk guru menyemak lakaran, pengisytiharan GenAI dan penjelasan murid bersama pemerhatian sendiri. Dalam rintis, saya juga akan meneliti *masa dan usaha guru*. Saya ingin mendapatkan *pandangan panel*. *Apakah bukti minimum yang memadai* untuk guru mengesahkan keputusan reka bentuk murid? Sekian, *terima kasih*.
 
 # Soal jawab (5 minit), Pelan B dan ayat penyelamat
 ?? Kenapa tajuk sebut integriti, tetapi paksi teori kesahan?
-Kerana *integriti dirangka sebagai isu kesahan*. Jika murid guna AI tanpa had, markah *tidak lagi mencerminkan kebolehan* murid, jadi inferens tentang kebolehan itu *tidak sah*. Pendekatan ini selari dengan *Dawson et al. 2024*, dan *lebih membina* daripada pendekatan menghukum.
+Jika *GenAI mengambil alih kemahiran yang ditaksir*, guru sukar menentukan sejauh mana markah mencerminkan kebolehan murid. Sebab itu saya melihat integriti sebagai isu *kesahan pentaksiran*. Guru perlu menyemak cara murid membuat keputusan reka bentuk dan menjelaskannya. Hujah ini selari dengan *Dawson et al. (2024)*.
 ?? Jika rubrik rasmi tidak diubah, bagaimana model ini memberi kesan?
 Model mengubah *proses pengumpulan bukti*, bukan kriteria markah. *Titik semak* dan *pengesahan lisan* ialah perubahan *struktur* yang memberi guru *bukti lebih kukuh* untuk memperakukan keaslian.
 ?? Abstrak sebut 111 guru, slaid sebut 129. Dari mana angka ini, dan bagaimana pastikan kadar respons?
-Sumbernya ialah pangkalan data *e-DataGuruRC Sabah* oleh *JPN Sabah*. Angka *111* dalam abstrak ialah *anggaran awal*. Rekod terkini pada *Disember 2026* menunjukkan *129 guru*: *30 mengajar Tingkatan 4*, *26 Tingkatan 5*, dan *73 kedua-duanya*. *Semua 129 guru* itu berstatus *masih mengajar*, dan *semua yang memenuhi kriteria akan dijemput*, dengan kerjasama *JPN dan PPD* serta *peringatan susulan*. Jika respons rendah, ia akan *dilaporkan sebagai tinjauan*, bukan banci.
+Angka *111* ialah anggaran awal dalam abstrak. Rekod *e-DataGuruRC JPN Sabah* bagi Disember 2026 yang saya semak menunjukkan *129 guru aktif*. Seramai *30* mengajar Tingkatan 4 sahaja, *26* Tingkatan 5 sahaja dan *73* kedua-duanya. Saya akan menjemput *semua yang layak*, membuat susulan dan melaporkan bilangan yang layak, dijemput dan memberi respons. Saya juga akan membincangkan kemungkinan *bias akibat ketidakresponsan*.
 ?? Kenapa 15 pakar, dan apa kelayakan mereka?
 *15 pakar* dicadangkan melalui *pensampelan bertujuan* meliputi *tiga bidang kepakaran*, dengan *agihan awal 5 bagi setiap bidang*, dimuktamadkan dalam kertas penuh. Bagi guru, kriterianya selari dengan kriteria penyelaras dalam *MPKK perenggan 15.2*: *guru terlatih*, *disahkan dalam jawatan*, *mengajar Reka Cipta* dan *berpengalaman sebagai pentaksir*. Dua bidang lagi ialah *pegawai JPN, PPD atau LP*, dan *ahli akademik* pentaksiran atau teknologi pendidikan. Saiz ini dalam julat *10 hingga 50* yang dicadangkan *Jones dan Twiss*.
 ?? Kenapa tidak uji terus pada folio SPM sebenar?
 Kerana *etika dan keadilan*. Folio SPM membawa *markah peperiksaan awam*. Merintis pada *projek latihan* membolehkan model diuji *tanpa risiko* kepada markah murid. Kajian lanjutan boleh dibuat selepas model *stabil*.
 ?? Adakah pengesahan lisan membebankan guru, dan adil kepada murid yang kurang petah?
-Contohnya, *20 murid × 3 minit = 60 minit* bagi satu titik semak. Ia dibuat *secara bergilir semasa sesi amali* dan hanya pada *2 atau 3 titik kritikal*. Dari segi keadilan, penjelasan lisan hanya *satu sumber bukti*. Ia *disemak bersama draf dan pemerhatian guru*, supaya *kepetahan bercakap* tidak menjadi ukuran tunggal keaslian. *Masa dan usaha guru* akan direkod dalam *Fasa 3*.
+Sebagai contoh, *20 murid × 3 minit* memerlukan 60 minit setiap titik, atau *120 hingga 180 minit* bagi dua hingga tiga titik tambahan. Guru boleh menjalankannya secara bergilir ketika amali. Dalam Fasa 3, saya akan merekod *masa dan usaha sebenar*. Guru menyemak penjelasan murid bersama *draf dan pemerhatian* supaya kepetahan bercakap tidak menjadi ukuran tunggal.
 ?? Bagaimana jika lakaran dan penjelasan murid bercanggah?
 Ini *prosedur cadangan* yang akan *diuji dalam rintis*. Guru meminta murid *menunjukkan draf berkaitan* dan *menerangkan perubahan tertentu*. Jika bukti masih *belum mencukupi*, guru *merekodkan perkara yang belum dapat disahkan* untuk *moderasi*, bukan terus membuat tuduhan. Saya juga akan menilai *masa* yang diperlukan untuk *semakan susulan* ini.
 ?? Anda guru Reka Cipta sendiri. Bagaimana elak bias?
@@ -664,11 +677,21 @@ Ya, *Panduan Literasi AI KPM* berkuat kuasa sejak *8 Mei 2026*, dan menekankan p
 ?? Adakah penggunaan GenAI dikira sebagai bantuan pihak luar?
 MPKK perenggan *3.3, 3.8 dan 9.4* melarang *bantuan pihak luar*, tetapi *tidak menyebut AI*. Kedudukan rasmi ini perlu diputuskan oleh *Lembaga Peperiksaan*. Kajian ini *tidak menentukan kebenaran* untuk kerja kursus SPM. Dalam rintis, tahap penggunaan AI ditetapkan *untuk projek latihan sahaja*, dan dapatannya menjadi *input* kepada keputusan dasar.
 ?? Abstrak menyebut 30 peratus, slaid menyebut 60 markah. Yang mana betul?
-*Kedua-duanya betul.* *MPKK perenggan 3.5* menetapkan *60 markah*: *30 untuk folio* dan *30 untuk artifak*. Dalam pengiraan gred SPM, *Kertas 1* (100 markah) berwajaran *70 peratus* dan *Kertas 2*, iaitu kerja kursus (60 markah), berwajaran *30 peratus*. Wajaran ini ditetapkan oleh *Lembaga Peperiksaan, KPM* bagi format *KSSM*. Jadi skor kerja kursus *60 markah ditukar kepada 30 peratus* markah mata pelajaran.
+*Skor mentah* dan *wajaran* menjawab dua soalan berbeza. MPKK §3.5 memperuntukkan *30 markah folio dan 30 markah artifak*. Jadual format dalam *Modul Kenyalang Cemerlang SPM 2022* bagi Reka Cipta, JPN Sarawak, halaman 7, menyenaraikan *wajaran Kertas 2 sebanyak 30 peratus* daripada markah mata pelajaran.
 ?? Bagaimana panduan moderasi dalam model berkait dengan penyelarasan sedia ada?
 MPKK sudah mempunyai *penyelarasan* oleh *Ketua Pentaksir Negeri dan Kawasan*. Panduan moderasi dalam model *tidak menggantikannya*. Ia membantu guru *menyediakan bukti proses* yang lebih jelas, supaya penyelaras mempunyai *asas yang sama* apabila menyemak perakuan keaslian.
 ?? Abstrak menyebut impak awal, slaid menyebut rintis deskriptif. Kenapa berbeza?
 Selepas abstrak diterima, *skop rintis telah diperincikan* kepada *penilaian deskriptif*. Untuk mendakwa *impak atau perubahan*, kajian memerlukan *garis dasar* atau *tugasan pembanding yang setara*, yang lebih sesuai untuk *kajian lanjutan*. Dalam kajian ini, rintis *menghuraikan kualiti bukti proses* menggunakan rubrik empat dimensi, bersama *kebolehgunaan*, *halangan* dan *masa guru*.
+?? Apakah bukti minimum yang anda sendiri cadangkan?
+Bagi satu perubahan, saya cadangkan *dua lakaran*, *alasan murid* dan *pengisytiharan bantuan GenAI* jika digunakan. Guru memadankannya dengan *pemerhatian sendiri*. Jika bukti bercanggah, guru meminta draf berkaitan dan merekodkan perkara yang perlu dimoderasi. Kecukupan bukti ini masih perlu dinilai oleh pakar dan diuji semasa rintis.
+?? Mengapa hanya dua atau tiga titik semak jika MPKK §3.8 menuntut perakuan pada setiap peringkat?
+Guru tetap memperakukan kerja murid pada *setiap peringkat*. Dua atau tiga titik itu merujuk kepada cadangan *semakan lisan tambahan* pada keputusan reka bentuk yang kritikal. Saya akan menilai kecukupan bukti dan beban guru sebelum memuktamadkan bilangan serta tempohnya.
+?? Mengapa UNESCO disebut dalam abstrak tetapi tiada dalam empat sandaran model?
+*Kerangka Kompetensi AI Guru UNESCO* ialah rujukan kesediaan guru untuk mengenal pasti keperluan sokongan dalam *Fasa 1*. Empat sandaran pada *slaid 14* pula menerangkan asas reka bentuk model pentaksiran.
+?? Siapa yang layak daripada 129 guru itu?
+Senarai *129 guru aktif* ialah kerangka awal. Saya akan menyemak status mengajar Reka Cipta Tingkatan 4 atau 5 di Sabah sebelum menjemput *semua yang memenuhi kriteria*. Saya akan menetapkan cara mengurus pertindihan peranan dalam protokol dan melaporkan jumlah sebenar yang layak serta kadar respons.
+?? Di manakah pengesahan lisan yang disebut dalam abstrak?
+Semakan lisan ialah satu langkah dalam *komponen ketiga*, iaitu titik semak bukti proses. Guru memadankan penjelasan murid dengan *lakaran dan pemerhatian*.
 !! Moderator pendekkan baki masa ketika pembentangan sedang berjalan => KEKAL dalam versi utama (menukar versi akan mengosongkan jam). Sebut satu ayat Fasa 3, kemudian terus ke contoh lakaran atau penutup mengikut baki masa.
 !! Moderator beri isyarat 1 minit lagi => Lompat ke slaid 10 (Kesimpulan), sebut ayat penutup dan soalan untuk panel.
 !! Tempoh pendek sudah dimaklumkan SEBELUM bermula => Tukar ke versi kecemasan 3 minit dahulu. Maklumkan pengendali slaid: satu isyarat untuk slaid 2 hingga 4, satu lagi untuk slaid 6 hingga 7.
@@ -692,7 +715,7 @@ Assalamualaikum dan salam sejahtera. Yang dihormati *moderator* dan *panel*. Say
 
 ## Masalah dan objektif | 0:25
 > Slaid 2 hingga 4: Pengenalan, masalah, objektif
-Murid kini boleh menjana *penyataan masalah*, *idea* dan *lakaran folio* dengan GenAI di luar pengawasan guru. Kerja kursus *Kertas 3763/2* membawa *60 markah*, bersamaan *30 peratus*, dan MPKK mewajibkan guru *memperakukan keasliannya* pada setiap peringkat, tetapi *tidak menjelaskan kedudukan GenAI*. Isunya: *apakah bukti tambahan yang memadai* untuk perakuan itu apabila GenAI terlibat? Maka ada *tiga objektif*: mengenal pasti *keperluan*, membangunkan *model pelengkap* melalui *konsensus pakar*, dan menilai *kebolehgunaan* serta *menghuraikan kualiti bukti proses*.
+Murid boleh menggunakan *GenAI* untuk menghuraikan masalah, menjana idea dan menghasilkan lakaran. Kertas 3763/2 membawa *60 markah mentah* dengan *wajaran 30 peratus*. MPKK mewajibkan *perakuan guru pada setiap peringkat*. Apabila GenAI membantu murid mengembangkan idea, *apakah bukti tambahan yang memadai* untuk guru memperakukan kerja murid? Saya akan mengenal pasti *keperluan*, membangunkan *model pelengkap* melalui konsensus pakar, kemudian menilai *kebolehgunaan* serta menghuraikan *kualiti bukti proses*.
 
 # Kaedah kajian | 1:10
 ## DDR tiga fasa | 1:10
@@ -701,21 +724,21 @@ Kajian menggunakan *DDR Jenis 2* dalam *tiga fasa* di Sabah. *Fasa 1*, *soal sel
 
 # Jangkaan dapatan | 1:45
 ## Model yang dijangka | 1:45
-> Slaid 9: Model dan asas teori
-Dijangka terhasil *prototaip model pelengkap* dengan *empat komponen*: *tahap penggunaan GenAI*, *pengisytiharan*, *titik semak bukti proses*, dan *panduan moderasi*, *tanpa mengubah rubrik rasmi*. Penjelasan lisan murid disemak *bersama lakaran dan pemerhatian guru*.
+> Slaid 9: Model dan contoh lakaran
+Di kanan ialah *empat komponen* cadangan, iaitu tahap penggunaan GenAI, pengisytiharan, titik semak bukti proses dan panduan moderasi. Di kiri, *GenAI mencadangkan beberapa bentuk* pemegang. Murid memilih bentuk bulat untuk *keselesaan genggaman*. Guru menyemak alasan itu bersama *lakaran dan pemerhatian*.
 
 # Kesimpulan | 2:05
 ## Penutup | 2:05
-> Slaid 10: Kesimpulan
-Pakar akan menilai komponen model, dan rintis akan menunjukkan *bukti yang dapat dikumpulkan* serta *masa guru*. Soalan saya kepada panel: *apakah bukti minimum yang memadai* untuk guru mengesahkan keputusan reka bentuk murid? Sekian, *terima kasih*.
+> Slaid 10: Kekal di sini ketika meminta pandangan panel
+Saya menjangkakan *panduan praktikal* ini dapat membantu guru mengenal pasti *sumbangan murid* sambil mengekalkan rubrik rasmi. Rintis akan meneliti *masa dan usaha guru*. Penggunaan GenAI dalam latihan ini tidak memberi kebenaran menggunakannya dalam kerja kursus SPM. Saya ingin mendapatkan pandangan panel. *Apakah bukti minimum yang memadai* untuk guru mengesahkan keputusan reka bentuk murid? Sekian, *terima kasih*.
 `};
 
 const PROJECTS = {
   zap: {nama: 'ZAP! Lab · Pitch Perfect JPN', sub: 'ZAP! Lab · Pitch Perfect JPN Sabah, 7 Dis', ns: 'zap-pentas:', def: DEF_ZAP,
     s: {penuh: '10 minit', ringkas: '3 minit'}, l: {penuh: 'Pitching 10 minit', ringkas: 'Versi ringkas 3 minit'},
     kad: 'Garis kuning menandakan kad amaran masa Cikgu Debbie.', planH: null, plan: null},
-  posted: {nama: 'PostEd Colloquium 2026 · UMS', sub: 'PostEd 2026 · Bilik BT4, 16 Dis, 10.30 pagi · skrip 12 Dis', ns: 'posted12-pentas:', def: DEF_POSTED,
-    dv: '2026-12-12', dvl: 'pada 12 Dis', old: ["1g1jd99","nbi7gj","57rk1n","tnzjji","168nklr","1a29trw","tkbp59","e85dp6","zae8eq","95ox7z","1i9qvar","srovfx","1bhq1ri"],
+  posted: {nama: 'PostEd Colloquium 2026 · UMS', sub: 'PostEd 2026 · Bilik BT4, 16 Dis, 10.30 pagi · versi serahan 12 Dis', ns: 'posted12-pentas:', def: DEF_POSTED,
+    dv: '2026-12-12-serahan', dvl: 'untuk serahan 12 Dis', old: ["n0ab8k","117oxut","1g1jd99","nbi7gj","57rk1n","tnzjji","168nklr","1a29trw","tkbp59","e85dp6","zae8eq","95ox7z","1i9qvar","srovfx","1bhq1ri"],
     s: {penuh: '8–9 minit', ringkas: '3 minit'}, l: {penuh: 'Utama 8–9 minit (had rasmi 10)', ringkas: 'Versi kecemasan 3 minit'},
     kad: 'Sasaran raptai 8 hingga 9 minit; had rasmi penganjur 10 minit, diikuti soal jawab 5 minit. Garis kuning pada minit ke-7 dan ke-8 ialah semakan diri.',
     planH: 'Pelan hafalan hingga 16 Dis',
@@ -1047,7 +1070,84 @@ function leadInfo(b) {
   if (preWords >= 3) return {txt: firstWords(pre, Math.min(6, preWords)) + '…', skip0: false};
   return {txt: firstWords(s0, 5) + (s0Words > 5 ? '…' : ''), skip0: false};
 }
+const postedCues = [
+  [
+    "Salam kepada moderator, panel dan pembentang",
+    "Abraham Bin Ebban, SMK Badin, Tuaran",
+    "Model pentaksiran projek Reka Cipta dan GenAI",
+    "Reka bentuk kajian dan hasil yang dijangkakan"
+  ],
+  [
+    "Folio lengkap di rumah dengan bantuan GenAI",
+    "Keputusan mana yang murid buat sendiri?",
+    "3763/2 ialah keperluan pensijilan SPM",
+    "April Tingkatan 4 hingga Mac Tingkatan 5",
+    "Folio 30 + artifak 30. Wajaran Kertas 2 ialah 30%."
+  ],
+  [
+    "MPKK §3.8 memerlukan perakuan setiap peringkat",
+    "Pengawasan guru, kerja sendiri, GenAI tidak disebut",
+    "Log AI KPM, borang PEC dan rubrik 3763/2",
+    "AIAS menetapkan tahap penggunaan AI",
+    "Fasa 1 meneliti amalan guru",
+    "Kesahan. Apakah bukti tambahan yang memadai?"
+  ],
+  [
+    "Model pentaksiran pelengkap",
+    "1. Keperluan guru dan murid",
+    "2. Reka bentuk dan konsensus pakar",
+    "3. Kebolehgunaan dan kualiti bukti rintis Tingkatan 4"
+  ],
+  [
+    "Guru memperakukan kerja dengan bukti",
+    "Murid mendapat panduan penggunaan GenAI",
+    "Perbincangan dasar dan kajian kerja kursus sekolah"
+  ],
+  [
+    "DDR Jenis 2 mengikut Richey dan Klein",
+    "Bina dan nilai model di Sabah",
+    "Keperluan, pembangunan dan penilaian",
+    "Satu objektif bagi setiap fasa"
+  ],
+  [
+    "Fasa 1. Kaedah campuran jujukan penerangan",
+    "JPN Sabah, Dis 2026. Jemput semua yang layak daripada 129 guru.",
+    "Soal selidik deskriptif. Temu bual jelaskan pola.",
+    "Kumpulan fokus murid dan analisis tematik",
+    "Fasa 2. Fuzzy Delphi, 15 pakar, tiga bidang",
+    "Fasa 3. Kebolehgunaan, masa guru dan bukti latihan T4",
+    "Kelulusan dan persetujuan dahulu. Markah SPM kekal."
+  ],
+  [
+    "Hasil yang boleh dilaporkan bagi setiap objektif",
+    "1. Profil GenAI, perakuan dan keperluan sokongan",
+    "Tinjauan, temu bual dan pandangan murid",
+    "2. Prototaip berdasarkan Fasa 1 dan konsensus pakar",
+    "3. Kebolehgunaan, halangan dan ciri bukti rintis"
+  ],
+  [
+    "Kanan. Tahap GenAI, pengisytiharan, bukti dan moderasi",
+    "Kiri. Tunjuk dua lakaran bagi komponen ketiga.",
+    "“GenAI mencadangkan beberapa bentuk.”",
+    "“Saya pilih pemegang bulat supaya lebih selesa digenggam.”",
+    "Padankan alasan, lakaran dan pemerhatian guru",
+    "Kepetahan sahaja tidak cukup.",
+    "Rintis hanya untuk latihan. Rubrik SPM kekal."
+  ],
+  [
+    "Kenal pasti sumbangan murid",
+    "Panduan guru untuk menyemak lakaran dan pengisytiharan",
+    "Penjelasan murid, pemerhatian serta masa guru",
+    "Tanya panel. Apakah bukti minimum yang memadai?",
+    "Terima kasih. Kekal pada slaid 10."
+  ]
+];
 function stageKunci(b) {
+  if (proj === 'posted' && ver === 'penuh' && texts.penuh === DEF_POSTED.penuh && postedCues[st.i]) {
+    const {txt} = leadInfo(b);
+    return '<div class="st-brief"><div class="st-start"><small>Mula ayat</small>“' + esc(txt) + '”</div><ul class="st-lines">' +
+      postedCues[st.i].map(line => '<li><b>' + esc(line) + '</b></li>').join('') + '</ul></div>';
+  }
   const {txt: lead, skip0} = leadInfo(b);
   const sents = skip0 ? b.sents.slice(1) : b.sents;
   const lines = sents.map((s, j) => {
